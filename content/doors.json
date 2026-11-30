@@ -1,0 +1,454 @@
+{
+ "_rules": {
+  "honesty": "Only status=shipped may appear under \"What you can use today\". release=next-app-update means built in the engine but not live at https://coauthor-ed.github.io/coauthor/ on 2026-11-29 (live sw v266, local v374): flip to shipped only after the app push is live.",
+  "checkedOn": "2026-11-29"
+ },
+ "learn": [
+  {
+   "id": "class9-lessons",
+   "title": "Class 9 Science, Maths and Social Science: guess-first lessons with simulations",
+   "status": "shipped",
+   "evidence": [
+    "live catalog: 9 science + 6 maths + 11 SST modules (build/w01/catalog.json)",
+    "coauthor/src/plugins/blocks/poe-predict/",
+    "coauthor/src/plugins/blocks/poe-observe-sim/"
+   ]
+  },
+  {
+   "id": "long-answer-coach",
+   "title": "Long-answer coach, on the phone",
+   "status": "shipped",
+   "evidence": [
+    "https://coauthor-ed.github.io/coauthor/src/plugins/questions/semantic-descriptive/v1/index.js (200)",
+    "coauthor/src/plugins/questions/semantic-descriptive/"
+   ]
+  },
+  {
+   "id": "maths-workspace",
+   "title": "Maths workspace: step-by-step checking",
+   "status": "shipped",
+   "evidence": [
+    "https://coauthor-ed.github.io/coauthor/src/plugins/questions/math-workspace/v1/index.js (200)"
+   ]
+  },
+  {
+   "id": "practice-tests",
+   "title": "Practice tests, mistakes come back",
+   "status": "shipped",
+   "evidence": [
+    "https://coauthor-ed.github.io/coauthor/src/core/practice/index.js (200)",
+    "coauthor/src/core/practice/leitner.js"
+   ]
+  },
+  {
+   "id": "games",
+   "title": "Games inside lessons",
+   "status": "shipped",
+   "evidence": [
+    "https://coauthor-ed.github.io/coauthor/src/plugins/blocks/mini-game/v1/index.js (200)"
+   ]
+  },
+  {
+   "id": "flame-and-seed",
+   "title": "The Flame and the Seed",
+   "status": "shipped",
+   "evidence": [
+    "FLAME_AND_SEED_URL",
+    "https://coauthor-ed.github.io/flame-and-seed/flame-and-seed/manifest.json"
+   ],
+   "note": "Live per brief (published before this site). Builder: if FLAME_AND_SEED_URL is still a placeholder, treat as coming."
+  },
+  {
+   "id": "meaning-map",
+   "title": "The Meaning Map",
+   "status": "shipped",
+   "evidence": [
+    "live catalog bundle meaning-map (build/w01/catalog.json)"
+   ]
+  },
+  {
+   "id": "epidemiology",
+   "title": "College Epidemiology, narrated",
+   "status": "shipped",
+   "evidence": [
+    "live catalog bundle college-epidemiology",
+    "https://coauthor-ed.github.io/coauthor/src/core/narration/narrationModel.js (200)"
+   ]
+  },
+  {
+   "id": "thinking-layer",
+   "title": "How sure were you? confidence tap + surprise cards",
+   "status": "coming",
+   "evidence": [
+    "coauthor/src/core/metacog/stakes.js",
+    "coauthor/src/core/metacog/surprise.js",
+    "https://coauthor-ed.github.io/coauthor/src/core/metacog/stakes.js (404)"
+   ],
+   "release": "next-app-update"
+  },
+  {
+   "id": "decision-problems",
+   "title": "Decision problems",
+   "status": "coming",
+   "evidence": [
+    "coauthor/src/plugins/questions/decision-problem/",
+    "https://coauthor-ed.github.io/coauthor/src/plugins/questions/decision-problem/v1/index.js (404)"
+   ],
+   "release": "next-app-update"
+  },
+  {
+   "id": "board-season-pack",
+   "title": "Board-season pack: revision + mock papers",
+   "status": "coming",
+   "evidence": [
+    "PM doc only"
+   ]
+  },
+  {
+   "id": "chapter-check",
+   "title": "2-minute chapter check",
+   "status": "coming",
+   "evidence": [
+    "PM doc only"
+   ]
+  },
+  {
+   "id": "ask-ai-cards",
+   "title": "Ask-an-AI cards",
+   "status": "coming",
+   "evidence": [
+    "PM doc only"
+   ]
+  },
+  {
+   "id": "class10",
+   "title": "Class 10 Science and Maths",
+   "status": "coming",
+   "evidence": [
+    "PM doc only"
+   ]
+  }
+ ],
+ "parents": [
+  {
+   "id": "trust-floor",
+   "title": "No ads, no account, offline, nothing leaves the phone",
+   "status": "shipped",
+   "evidence": [
+    "coauthor/src/core/AuthService.js (local profiles)",
+    "https://coauthor-ed.github.io/coauthor/src/core/sync/SyncFileService.js (200)"
+   ]
+  },
+  {
+   "id": "class9-lessons",
+   "title": "Class 9 lessons, syllabus-aligned",
+   "status": "shipped",
+   "evidence": [
+    "see learn.class9-lessons"
+   ]
+  },
+  {
+   "id": "beyond-school",
+   "title": "Beyond-school courses: Flame and Seed, Meaning Map",
+   "status": "shipped",
+   "evidence": [
+    "see learn.flame-and-seed, learn.meaning-map"
+   ]
+  },
+  {
+   "id": "parent-dashboard",
+   "title": "Parent dashboard",
+   "status": "shipped",
+   "evidence": [
+    "https://coauthor-ed.github.io/coauthor/src/core/ParentAnalytics.js (200)",
+    "coauthor/guides/parents/reading-the-parent-dashboard.md"
+   ]
+  },
+  {
+   "id": "profiles-gate",
+   "title": "Profiles and parent gate",
+   "status": "shipped",
+   "evidence": [
+    "coauthor/guides/parents/profiles-and-parental-gate.md",
+    "https://coauthor-ed.github.io/coauthor/guides/dist/index.json (200)"
+   ]
+  },
+  {
+   "id": "backup",
+   "title": "Back up progress to a file",
+   "status": "shipped",
+   "evidence": [
+    "coauthor/guides/parents/backing-up-progress.md",
+    "https://coauthor-ed.github.io/coauthor/src/core/sync/SyncFileService.js (200)"
+   ]
+  },
+  {
+   "id": "parent-guides",
+   "title": "Parent guides in the app",
+   "status": "shipped",
+   "evidence": [
+    "coauthor/guides/parents/"
+   ]
+  },
+  {
+   "id": "parent-console",
+   "title": "Parent console lock (parent device mode)",
+   "status": "coming",
+   "evidence": [
+    "coauthor/src/core/parentLock.js",
+    "https://coauthor-ed.github.io/coauthor/src/core/parentLock.js (404)"
+   ],
+   "release": "next-app-update",
+   "note": "Not mentioned in copy."
+  },
+  {
+   "id": "exam-season-plan",
+   "title": "Exam-season plan for parents",
+   "status": "coming",
+   "evidence": [
+    "PM doc only"
+   ]
+  },
+  {
+   "id": "ten-minutes-together",
+   "title": "10 minutes together",
+   "status": "coming",
+   "evidence": [
+    "PM doc only"
+   ]
+  },
+  {
+   "id": "teacher-message",
+   "title": "Forwardable message to the teacher",
+   "status": "coming",
+   "evidence": [
+    "PM doc only"
+   ]
+  },
+  {
+   "id": "reviewed-by",
+   "title": "Reviewed-by labels",
+   "status": "coming",
+   "evidence": [
+    "PM doc only"
+   ]
+  },
+  {
+   "id": "tailor-prompts",
+   "title": "Tailor-a-lesson prompts",
+   "status": "coming",
+   "evidence": [
+    "PM doc only"
+   ]
+  },
+  {
+   "id": "request-lesson",
+   "title": "Request a lesson",
+   "status": "coming",
+   "evidence": [
+    "PM doc only"
+   ]
+  }
+ ],
+ "teach": [
+  {
+   "id": "narrated-mode",
+   "title": "Narrated projector mode, replay on phones",
+   "status": "shipped",
+   "evidence": [
+    "https://coauthor-ed.github.io/coauthor/src/core/narration/narrationModel.js (200)",
+    "https://coauthor-ed.github.io/coauthor/src/core/LessonModeManager.js (200)"
+   ]
+  },
+  {
+   "id": "auto-marking",
+   "title": "Engine marks objective and long answers",
+   "status": "shipped",
+   "evidence": [
+    "https://coauthor-ed.github.io/coauthor/src/plugins/questions/semantic-descriptive/v1/index.js (200)",
+    "coauthor/src/plugins/questions/"
+   ]
+  },
+  {
+   "id": "class9-lessons",
+   "title": "Class 9 lessons for class use",
+   "status": "shipped",
+   "evidence": [
+    "see learn.class9-lessons"
+   ]
+  },
+  {
+   "id": "lecturer-example",
+   "title": "Epidemiology course as a worked example",
+   "status": "shipped",
+   "evidence": [
+    "live catalog bundle college-epidemiology"
+   ],
+   "note": "Lecturer named only with consent."
+  },
+  {
+   "id": "assign-test",
+   "title": "Assign a chapter test by link",
+   "status": "coming",
+   "evidence": [
+    "coauthor/src/core/assignment/run.js",
+    "https://coauthor-ed.github.io/coauthor/src/core/assignment/run.js (404)"
+   ],
+   "release": "next-app-update"
+  },
+  {
+   "id": "class-results",
+   "title": "Class results from result cards",
+   "status": "coming",
+   "evidence": [
+    "coauthor/src/core/assignment/classRoll.js"
+   ],
+   "release": "next-app-update"
+  },
+  {
+   "id": "board-prep",
+   "title": "Board prep series",
+   "status": "coming",
+   "evidence": [
+    "PM doc only"
+   ]
+  },
+  {
+   "id": "teacher-pack",
+   "title": "Teacher pack per chapter",
+   "status": "coming",
+   "evidence": [
+    "PM doc only"
+   ]
+  },
+  {
+   "id": "paired-authoring",
+   "title": "Paired authoring pilot",
+   "status": "coming",
+   "evidence": [
+    "PM doc only"
+   ]
+  },
+  {
+   "id": "build-own-test",
+   "title": "Build your own test + shared papers",
+   "status": "coming",
+   "evidence": [
+    "coauthor/src/core/assignment/build.js (teacher-made questions)"
+   ],
+   "release": "next-app-update"
+  }
+ ],
+ "contribute": [
+  {
+   "id": "kit-engine",
+   "title": "Engine + authoring kit (technical setup)",
+   "status": "shipped",
+   "evidence": [
+    "coauthor/LICENSE (MIT)",
+    "coauthor/content-repo-template/",
+    "GITHUB_ORG_URL"
+   ]
+  },
+  {
+   "id": "showcase-courses",
+   "title": "Flame and Seed + Meaning Map as proof",
+   "status": "shipped",
+   "evidence": [
+    "see learn.flame-and-seed, learn.meaning-map"
+   ]
+  },
+  {
+   "id": "how-its-made",
+   "title": "How it is made explainer",
+   "status": "shipped",
+   "evidence": [
+    "this site /how-its-made/"
+   ]
+  },
+  {
+   "id": "producer-guide",
+   "title": "Build for CoAuthor + author guides on this site",
+   "status": "coming",
+   "evidence": [
+    "coauthor/guides/ (author guides to move to /contribute/guides/)"
+   ]
+  },
+  {
+   "id": "task-menu",
+   "title": "Task menu with ready prompts",
+   "status": "coming",
+   "evidence": [
+    "PM doc only"
+   ]
+  },
+  {
+   "id": "review-chapter",
+   "title": "Review a chapter",
+   "status": "coming",
+   "evidence": [
+    "PM doc only"
+   ]
+  },
+  {
+   "id": "method-library",
+   "title": "Method library",
+   "status": "coming",
+   "evidence": [
+    "PM doc only"
+   ]
+  }
+ ],
+ "partners": [
+  {
+   "id": "open-free",
+   "title": "Free, open source, open licences",
+   "status": "shipped",
+   "evidence": [
+    "coauthor/LICENSE (MIT)",
+    "flame-and-seed manifest license CC-BY-4.0"
+   ]
+  },
+  {
+   "id": "offline",
+   "title": "Works offline on low-cost phones",
+   "status": "shipped",
+   "evidence": [
+    "https://coauthor-ed.github.io/coauthor/sw.js (live)"
+   ]
+  },
+  {
+   "id": "no-data",
+   "title": "No accounts, ads or tracking",
+   "status": "shipped",
+   "evidence": [
+    "see parents.trust-floor"
+   ]
+  },
+  {
+   "id": "regional-language",
+   "title": "Lessons in one regional language",
+   "status": "coming",
+   "evidence": [
+    "DISCUSSION s7"
+   ]
+  },
+  {
+   "id": "homework-tests",
+   "title": "Teacher homework tests",
+   "status": "coming",
+   "evidence": [
+    "see teach.assign-test"
+   ],
+   "release": "next-app-update"
+  },
+  {
+   "id": "pilots",
+   "title": "School and NGO pilots",
+   "status": "coming",
+   "evidence": [
+    "none"
+   ]
+  }
+ ]
+}

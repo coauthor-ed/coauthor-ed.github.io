@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /content/
+Disallow: /tools/
+Disallow: /_preview/
+Sitemap: https://coauthor-ed.github.io/sitemap.xml

@@ -1,0 +1,64 @@
+{
+  "_about": "Ties each list item under a <!-- doors: ... --> marker to one doors.json entry (door.id). Key = the bold lead of the item, lower case, letters and digits only. The build places an item under \"What you can use today\" only when its entry has status shipped. An item with no line here stops the build.",
+  "learn": {
+    "class 9 science maths and social science": "learn.class9-lessons",
+    "long answer coach": "learn.long-answer-coach",
+    "maths workspace": "learn.maths-workspace",
+    "practice tests": "learn.practice-tests",
+    "games that teach": "learn.games",
+    "the flame and the seed": "learn.flame-and-seed",
+    "the meaning map": "learn.meaning-map",
+    "college epidemiology": "learn.epidemiology",
+    "how sure were you": "learn.thinking-layer",
+    "decision problems": "learn.decision-problems",
+    "board season pack": "learn.board-season-pack",
+    "2 minute chapter check": "learn.chapter-check",
+    "ask an ai cards": "learn.ask-ai-cards",
+    "class 10 science and maths": "learn.class10"
+  },
+  "parents": {
+    "class 9 science maths and social science": "parents.class9-lessons",
+    "a long answer coach": "learn.long-answer-coach",
+    "beyond school courses": "parents.beyond-school",
+    "a parent dashboard": "parents.parent-dashboard",
+    "profiles and a parent gate": "parents.profiles-gate",
+    "back up progress": "parents.backup",
+    "parent guides": "parents.parent-guides",
+    "exam season plan": "parents.exam-season-plan",
+    "10 minutes together": "parents.ten-minutes-together",
+    "a message for your child s teacher": "parents.teacher-message",
+    "reviewed by labels": "parents.reviewed-by",
+    "tailor a lesson prompts": "parents.tailor-prompts",
+    "request a lesson": "parents.request-lesson"
+  },
+  "teach": {
+    "narrated mode": "teach.narrated-mode",
+    "the engine marks for you": "teach.auto-marking",
+    "class 9 science maths and social science": "teach.class9-lessons",
+    "a real example": "teach.lecturer-example",
+    "assign a chapter test": "teach.assign-test",
+    "class results": "teach.class-results",
+    "board prep series": "teach.board-prep",
+    "teacher pack per chapter": "teach.teacher-pack",
+    "paired authoring": "teach.paired-authoring",
+    "build your own test": "teach.build-own-test"
+  },
+  "contribute": {
+    "the engine and the authoring kit": "contribute.kit-engine",
+    "proof of what one parent can build": "contribute.showcase-courses",
+    "how we make lessons": "contribute.how-its-made",
+    "build for coauthor guide": "contribute.producer-guide",
+    "the task menu": "contribute.task-menu",
+    "review a chapter": "contribute.review-chapter",
+    "method library": "contribute.method-library"
+  },
+  "partners": {
+    "free and open source": "partners.open-free",
+    "works offline": "partners.offline",
+    "no accounts no ads no tracking": "partners.no-data",
+    "class 9 science maths and social science": "learn.class9-lessons",
+    "lessons in indian languages": "partners.regional-language",
+    "teacher homework tests": "partners.homework-tests",
+    "pilots with schools and ngos": "partners.pilots"
+  }
+}

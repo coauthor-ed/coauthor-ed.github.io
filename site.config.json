@@ -1,0 +1,48 @@
+{
+  "siteUrl": "https://coauthor-ed.github.io",
+  "siteName": "CoAuthor",
+  "appPath": "/coauthor/",
+  "ogImage": "/assets/og.jpg",
+  "ogImageAlt": "CoAuthor: content is everywhere, good teaching isn't.",
+  "links": {
+    "FORM_URL_CONTACT": "",
+    "FORM_URL_TEACH": "",
+    "FORM_URL_CONTRIBUTE": "",
+    "FORM_URL_PARTNERS": "",
+    "FORM_URL_POLL01": "",
+    "WHATSAPP_POLL01_URL": "",
+    "GITHUB_ORG_URL": "https://github.com/coauthor-ed",
+    "FLAME_AND_SEED_URL": "https://coauthor-ed.github.io/flame-and-seed/",
+    "PARENT_GUIDE_DASHBOARD_URL": "",
+    "PARENT_GUIDE_PROFILES_URL": "",
+    "PARENT_GUIDE_BACKUP_URL": "",
+    "PARENT_GUIDE_COURSE_SOURCE_URL": ""
+  },
+  "nav": [
+    { "label": "Learn", "href": "/learn/", "door": "learn" },
+    { "label": "Parents", "href": "/parents/", "door": "parents" },
+    { "label": "Teach", "href": "/teach/", "door": "teach" },
+    { "label": "Contribute", "href": "/contribute/", "door": "contribute" }
+  ],
+  "navAction": { "label": "Open the app", "href": "/coauthor/?from=org-nav" },
+  "eyebrows": {
+    "learn": "For learners",
+    "parents": "For parents",
+    "teach": "For teachers",
+    "contribute": "For builders",
+    "partners": "For schools and NGOs",
+    "about": "About",
+    "how-its-made": "How it is made",
+    "flame-and-seed": "A CoAuthor course",
+    "blog": "Blog",
+    "404": "Error 404"
+  },
+  "labels": {
+    "embedOpen": "Open in the app",
+    "embedPreview": "Preview",
+    "nextUpdate": "In the next app update",
+    "noPosts": "No posts published yet.",
+    "skip": "Skip to content"
+  },
+  "headlineUnderline": "Good teaching"
+}

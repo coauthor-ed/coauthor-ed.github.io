@@ -1,0 +1,62 @@
+{
+ "home": {
+  "title": "CoAuthor: lessons that make you think",
+  "description": "Videos tell you. CoAuthor asks you first, then coaches what you write. Free, no ads, no account, works offline.",
+  "image": "OG_IMAGE_HOME"
+ },
+ "learn": {
+  "title": "Learn with CoAuthor",
+  "description": "Class 9 Science, Maths and SST lessons that ask you first, plus a coach for long answers. Free, no ads, no account, works offline.",
+  "image": "OG_IMAGE_LEARN"
+ },
+ "parents": {
+  "title": "CoAuthor for parents",
+  "description": "A safe app to hand your child: no ads, no account, nothing leaves the phone. Free for every child.",
+  "image": "OG_IMAGE_PARENTS"
+ },
+ "teach": {
+  "title": "CoAuthor for teachers",
+  "description": "Your teaching, in your own voice, on every student's phone. Narrated lessons and automatic marking, free.",
+  "image": "OG_IMAGE_TEACH"
+ },
+ "contribute": {
+  "title": "Build CoAuthor with us",
+  "description": "Build a lesson for your own child, and every child gets it. Open source kit, credits on every lesson.",
+  "image": "OG_IMAGE_CONTRIBUTE"
+ },
+ "partners": {
+  "title": "Partner with CoAuthor",
+  "description": "Free, open, offline lessons for schools and NGOs. No accounts, no ads, no student data collected.",
+  "image": "OG_IMAGE_PARTNERS"
+ },
+ "about": {
+  "title": "About CoAuthor",
+  "description": "Lessons made by parents and teachers, not generated. Free, private and open for every child.",
+  "image": "OG_IMAGE_ABOUT"
+ },
+ "how-its-made": {
+  "title": "A good prompt is not enough",
+  "description": "How CoAuthor lessons are made: AI inside a workshop of checks, and a person who judges the teaching.",
+  "image": "OG_IMAGE_HOW_ITS_MADE"
+ },
+ "flame-and-seed": {
+  "title": "The Flame and the Seed",
+  "description": "Why is a seed alive when a flame is not? Class 9 to 12 chemistry and biology as one story. Free.",
+  "image": "OG_IMAGE_FLAME_AND_SEED"
+ },
+ "blog": {
+  "title": "CoAuthor blog",
+  "description": "True stories from building free lessons that make children think.",
+  "image": "OG_IMAGE_BLOG"
+ },
+ "blog-01": {
+  "title": "Why we chose Class 9 as the pilot",
+  "description": "Late books, lean PDFs and a class that sets the base for science. And a poll: which class next?",
+  "image": "OG_IMAGE_BLOG_01"
+ },
+ "blog-02": {
+  "title": "A good prompt is not enough",
+  "description": "A lecturer asked: can good prompts make the lessons? What it really took.",
+  "image": "OG_IMAGE_BLOG_02"
+ }
+}
