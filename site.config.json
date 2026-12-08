@@ -5,18 +5,19 @@
   "ogImage": "/assets/og.jpg",
   "ogImageAlt": "CoAuthor: content is everywhere, good teaching isn't.",
   "links": {
-    "FORM_URL_CONTACT": "",
-    "FORM_URL_TEACH": "",
-    "FORM_URL_CONTRIBUTE": "",
-    "FORM_URL_PARTNERS": "",
+    "FORM_URL_CONTACT": "https://forms.gle/VUb3457AeTm86Uu78",
+    "FORM_URL_TEACH": "https://forms.gle/VUb3457AeTm86Uu78",
+    "FORM_URL_CONTRIBUTE": "https://forms.gle/VUb3457AeTm86Uu78",
+    "FORM_URL_PARTNERS": "https://forms.gle/VUb3457AeTm86Uu78",
     "FORM_URL_POLL01": "",
     "WHATSAPP_POLL01_URL": "",
     "GITHUB_ORG_URL": "https://github.com/coauthor-ed",
+    "GITHUB_DISCUSSIONS_URL": "https://github.com/coauthor-ed/coauthor/discussions",
     "FLAME_AND_SEED_URL": "https://coauthor-ed.github.io/flame-and-seed/",
-    "PARENT_GUIDE_DASHBOARD_URL": "",
-    "PARENT_GUIDE_PROFILES_URL": "",
-    "PARENT_GUIDE_BACKUP_URL": "",
-    "PARENT_GUIDE_COURSE_SOURCE_URL": ""
+    "PARENT_GUIDE_DASHBOARD_URL": "/coauthor/#/guides/reading-the-parent-dashboard",
+    "PARENT_GUIDE_PROFILES_URL": "/coauthor/#/guides/profiles-and-parental-gate",
+    "PARENT_GUIDE_BACKUP_URL": "/coauthor/#/guides/backing-up-progress",
+    "PARENT_GUIDE_COURSE_SOURCE_URL": "/coauthor/#/guides/adding-a-course-source"
   },
   "nav": [
     { "label": "Learn", "href": "/learn/", "door": "learn" },

@@ -58,5 +58,40 @@
   "title": "A good prompt is not enough",
   "description": "A lecturer asked: can good prompts make the lessons? What it really took.",
   "image": "OG_IMAGE_BLOG_02"
+ },
+ "blog-03": {
+  "title": "Can a parent build a full Class 10 Science chapter for $0? (Prologue)",
+  "description": "Why we tested building a complete 5-lesson Class 10 Science chapter on a plain laptop using only free AI — and our four ground rules.",
+  "image": "OG_IMAGE_BLOG_03"
+ },
+ "blog-04": {
+  "title": "Day 1: One command to install, picking how to teach, and hitting our first free limit",
+  "description": "Installing the workshop box in one command, choosing the teaching arc before a single slide is written, and hitting DeepSeek's daily free cap with zero lost work.",
+  "image": "OG_IMAGE_BLOG_04"
+ },
+ "blog-05": {
+  "title": "Day 2: Switching free models, watching AI check its own visuals, and our first browser review",
+  "description": "Building five interactive simulations on a free vision model, fixing our own preview bug, and leaving our first human teacher review note.",
+  "image": "OG_IMAGE_BLOG_05"
+ },
+ "blog-06": {
+  "title": "Day 3: Watching the AI fix our review note, and reading our own logs",
+  "description": "Acting like an editor instead of a coder, starting Lesson 2 three times leaner, and discovering that half the friction was bugs in our own kit.",
+  "image": "OG_IMAGE_BLOG_06"
+ },
+ "blog-07": {
+  "title": "Day 4: Fixing our own kit, cutting effort in half, and finishing all 5 lessons for $0",
+  "description": "Rolling our log findings into the authoring kit, cutting effort per lesson by 50–59%, and finishing all 5 lessons and 29 interactive scenes for $0.",
+  "image": "OG_IMAGE_BLOG_07"
+ },
+ "blog-08": {
+  "title": "Day 4 (Extra): Going from finished to something a 15-year-old actually enjoys",
+  "description": "Adding a flagship multi-step lab problem, a tough-student blind review, 40 practice questions, and a 14-scene visual makeover — all for $0.",
+  "image": "OG_IMAGE_BLOG_08"
+ },
+ "blog-09": {
+  "title": "Epilogue: What our final paid check caught",
+  "description": "And how we taught our free authoring kit to avoid those mistakes automatically — with before/after proof on a brand-new chapter.",
+  "image": "OG_IMAGE_BLOG_09"
  }
 }

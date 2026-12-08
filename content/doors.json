@@ -369,9 +369,9 @@
   {
    "id": "producer-guide",
    "title": "Build for CoAuthor + author guides on this site",
-   "status": "coming",
+   "status": "shipped",
    "evidence": [
-    "coauthor/guides/ (author guides to move to /contribute/guides/)"
+    "this site /contribute/guide/"
    ]
   },
   {

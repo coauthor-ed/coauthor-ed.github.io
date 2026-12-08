@@ -77,6 +77,8 @@ function makeCtx(page) {
   const ctx = {
     page,
     hasEmbed: false,
+    hasCode: false,
+    hasCast: false,
     link(href, html, cls = '') {
       let attrs = '';
       let h = href;
@@ -213,8 +215,63 @@ function prose(ctx, blocks, opts = {}) {
     if (b.type === 'hr') { html += '<hr>'; continue; }
     if (b.type === 'marker') {
       if (b.kind === 'embed') html += slot(ctx, b, opts.slot || {});
-      else if (b.kind === 'doors') { /* its list follows */ }
+      else if (b.kind === 'figure') {
+        const cap = b.note ? '<figcaption>' + ctx.inl(b.note) + '</figcaption>' : '';
+        html += '<figure class="blog-fig"><img src="' + escAttr(b.arg) + '" alt="' + escAttr(plain(b.note || '')) + '" loading="lazy">' + cap + '</figure>';
+      } else if (b.kind === 'compare') {
+        const parts = b.arg.split('|').map((s) => s.trim());
+        const [imgA, lblA, imgB, lblB] = parts;
+        const cap = b.note ? '<figcaption>' + ctx.inl(b.note) + '</figcaption>' : '';
+        html += '<figure class="blog-compare"><div class="blog-compare-grid">'
+          + '<div class="blog-compare-cell"><span class="blog-compare-lbl">' + esc(lblA || 'Before') + '</span><img src="' + escAttr(imgA || '') + '" alt="' + escAttr(lblA || 'Before') + '" loading="lazy"></div>'
+          + '<div class="blog-compare-cell"><span class="blog-compare-lbl">' + esc(lblB || 'After') + '</span><img src="' + escAttr(imgB || '') + '" alt="' + escAttr(lblB || 'After') + '" loading="lazy"></div>'
+          + '</div>' + cap + '</figure>';
+      } else if (b.kind === 'cast') {
+        ctx.hasCast = true;
+        const cap = b.note ? '<figcaption>' + ctx.inl(b.note) + '</figcaption>' : '';
+        html += '<figure class="blog-cast"><div class="blog-cast-mount" data-cast="' + escAttr(b.arg) + '"></div>' + cap + '</figure>';
+      } else if (b.kind === 'pager') {
+        const sides = b.arg.split('||').map((s) => s.trim());
+        const parseSide = (raw) => {
+          if (!raw) return null;
+          const [href, ...rest] = raw.split('|').map((s) => s.trim());
+          return href ? { href, label: rest.join(' | ') || href } : null;
+        };
+        const prev = parseSide(sides[0]);
+        const next = parseSide(sides[1]);
+        html += '<nav class="post-pager" aria-label="Diary navigation"><div class="post-pager-grid">';
+        if (prev) {
+          html += '<a class="post-pager-card post-pager-card--prev" href="' + escAttr(prev.href) + '">'
+            + '<span class="post-pager-kicker">&larr; Previous</span>'
+            + '<span class="post-pager-title">' + esc(prev.label) + '</span></a>';
+        } else {
+          html += '<span class="post-pager-empty" aria-hidden="true"></span>';
+        }
+        if (next) {
+          html += '<a class="post-pager-card post-pager-card--next" href="' + escAttr(next.href) + '">'
+            + '<span class="post-pager-kicker">Next &rarr;</span>'
+            + '<span class="post-pager-title">' + esc(next.label) + '</span></a>';
+        } else {
+          html += '<span class="post-pager-empty" aria-hidden="true"></span>';
+        }
+        html += '</div><p class="post-pager-all"><a href="/blog/">All posts in the build diary</a></p></nav>';
+      } else if (b.kind === 'doors') { /* its list follows */ }
       else if (ctx.page.preview) html += '<p><mark class="verify">' + esc(b.kind + ': ' + b.arg) + '</mark></p>';
+      continue;
+    }
+    if (b.type === 'code') {
+      ctx.hasCode = true;
+      const lbl = b.lang ? esc(b.lang) : 'command';
+      html += '<div class="code-block"><div class="code-head"><span class="code-lang">' + lbl + '</span><button class="code-copy" type="button">Copy</button></div><pre><code>' + esc(b.text) + '</code></pre></div>';
+      continue;
+    }
+    if (b.type === 'table') {
+      const head = b.hasHeader && b.rows.length > 1
+        ? '<thead><tr>' + b.rows[0].map((c) => '<th>' + ctx.inl(c) + '</th>').join('') + '</tr></thead>'
+        : '';
+      const bodyRows = b.hasHeader && b.rows.length > 1 ? b.rows.slice(1) : b.rows;
+      const body = '<tbody>' + bodyRows.map((r) => '<tr>' + r.map((c) => '<td>' + ctx.inl(c) + '</td>').join('') + '</tr>').join('') + '</tbody>';
+      html += '<div class="table-wrap"><table class="blog-table">' + head + body + '</table></div>';
       continue;
     }
     if (b.type === 'ul' && doorLists.has(b)) { html += doorList(ctx, doorLists.get(b)); continue; }
@@ -505,7 +562,9 @@ function layout(page, body, ctx, footer) {
     '<link rel="preload" href="/assets/fonts/SourceSerif4-latin.woff2" as="font" type="font/woff2" crossorigin>',
     '<link rel="preload" href="/assets/fonts/Nunito-latin.woff2" as="font" type="font/woff2" crossorigin>',
     '<link rel="stylesheet" href="/assets/site.css?v=' + V.css + '">',
-    ctx.hasEmbed ? '<script src="/assets/site.js?v=' + V.js + '" defer></script>' : '',
+    ctx.hasCast ? '<link rel="stylesheet" href="/contribute/guide/assets/asciinema-player.css">' : '',
+    ctx.hasCast ? '<script src="/contribute/guide/assets/asciinema-player.min.js" defer></script>' : '',
+    (ctx.hasEmbed || ctx.hasCode || ctx.hasCast) ? '<script src="/assets/site.js?v=' + V.js + '" defer></script>' : '',
     '</head>',
   ].filter(Boolean).join('\n');
 

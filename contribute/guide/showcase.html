@@ -1,0 +1,662 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Volunteer Showcase: Class 10 Science Chapter for $0 — CoAuthor</title>
+<link rel="stylesheet" href="./assets/asciinema-player.css">
+<link rel="stylesheet" href="./assets/walkthrough.css">
+<style>
+  .hero--showcase {
+    position: relative;
+    padding-block: clamp(28px, 4.5vw, 56px) clamp(24px, 3.8vw, 44px);
+    overflow: clip;
+  }
+  .hero--showcase::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(48% 92% at 90% 24%, var(--door-tint), transparent 72%);
+  }
+  .wrap-sc { width: min(100% - 32px, 1080px); margin-inline: auto; }
+  .crumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 14px;
+    font-family: var(--round);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+    color: var(--door-text);
+    font-family: var(--round);
+    font-weight: 600;
+    font-size: 0.94rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .headline {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2rem, 1.2rem + 3.2vw, 3.2rem);
+    line-height: 1.07;
+    letter-spacing: -0.022em;
+    max-width: 19em;
+  }
+  .headline .turn { color: var(--door-text); display: block; margin-top: 0.12em; }
+  .lede {
+    margin-top: 0.95em;
+    max-width: 42em;
+    color: var(--ink-2);
+    font-size: clamp(1.06rem, 1rem + 0.35vw, 1.24rem);
+    line-height: 1.5;
+  }
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .btn-sc {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 14px;
+    font-family: var(--round);
+    font-weight: 600;
+    font-size: 0.96rem;
+    text-decoration: none;
+    border: 2px solid var(--door-line);
+    background: var(--door-ink);
+    color: var(--door-on);
+    box-shadow: 0 4px 0 var(--door-line);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .btn-sc:hover { transform: translateY(-2px); box-shadow: 0 6px 0 var(--door-line); }
+  .btn-sc--ghost {
+    background: var(--card);
+    color: var(--ink);
+  }
+
+  .sec { padding-block: clamp(24px, 3.6vw, 48px); }
+  .sec--tinted { background: var(--paper-deep); }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: clamp(18px, 2.5vw, 28px);
+    padding-top: 14px;
+    border-top: 2px solid var(--ink);
+  }
+  .sec-no {
+    flex: none;
+    color: var(--door-text);
+    font-family: var(--round);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+  }
+  .sec h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.15rem);
+    line-height: 1.15;
+  }
+
+  .receipt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+    gap: 16px;
+  }
+  .receipt-stat {
+    padding: 18px 18px 16px;
+    border: 2px solid var(--rule);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 4px 0 var(--rule);
+  }
+  .receipt-val {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: 1.85rem;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .receipt-val--accent { color: var(--door-text); }
+  .receipt-lbl {
+    margin-top: 6px;
+    font-family: var(--round);
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-3);
+  }
+  .receipt-sub {
+    margin-top: 6px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .disclosure {
+    margin-top: 20px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    border: 2px dashed var(--door-line);
+    background: var(--card);
+    color: var(--ink-2);
+    line-height: 1.55;
+    font-size: 0.96rem;
+  }
+  .disclosure strong { color: var(--ink); }
+
+  /* Moments switcher + asciinema stage */
+  .moment-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .moment-tab {
+    cursor: pointer;
+    padding: 10px 15px;
+    border-radius: 12px;
+    border: 2px solid var(--rule);
+    background: var(--card);
+    color: var(--ink-2);
+    font-family: var(--round);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: border-color 0.12s ease, background 0.12s ease;
+  }
+  .moment-tab:hover { border-color: var(--door-line); color: var(--ink); }
+  .moment-tab.is-active {
+    border-color: var(--door-line);
+    background: var(--door-ink);
+    color: var(--door-on);
+  }
+  .moment-card {
+    border: 2px solid var(--door-line);
+    border-radius: 22px;
+    background: var(--card);
+    box-shadow: 0 7px 0 var(--door-line);
+    overflow: hidden;
+  }
+  .moment-meta {
+    padding: 18px 22px;
+    border-bottom: 1.5px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .moment-meta h3 {
+    font-family: var(--serif);
+    font-size: 1.25rem;
+    color: var(--ink);
+  }
+  .moment-pill {
+    font-family: var(--round);
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--door-text);
+    background: var(--paper-deep);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .moment-desc {
+    padding: 14px 22px 0;
+    color: var(--ink-2);
+    line-height: 1.5;
+    font-size: 0.96rem;
+  }
+  .moment-player-wrap {
+    padding: 16px 22px 22px;
+  }
+  .moment-mount {
+    border-radius: 12px;
+    overflow: hidden;
+    background: #121314;
+    min-height: 360px;
+  }
+
+  /* Before/After cards */
+  .ab-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+  @media (max-width: 780px) { .ab-grid { grid-template-columns: 1fr; } }
+  .ab-card {
+    padding: 16px;
+    border: 2px solid var(--rule);
+    border-radius: 18px;
+    background: var(--card);
+    box-shadow: 0 5px 0 var(--rule);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .ab-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    border: 1px solid var(--rule);
+  }
+  .ab-tag {
+    font-family: var(--round);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--door-text);
+  }
+  .ab-card p { font-size: 0.92rem; line-height: 1.45; color: var(--ink-2); }
+
+  /* 3-track CTA grid */
+  .tracks-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  @media (max-width: 860px) { .tracks-3 { grid-template-columns: 1fr; } }
+  .track-mini {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border: 2px solid var(--door-line);
+    border-radius: 20px;
+    background: var(--card);
+    box-shadow: 0 6px 0 var(--door-line);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .track-mini:hover { transform: translateY(-3px); box-shadow: 0 9px 0 var(--door-line); }
+  .track-mini .part {
+    font-family: var(--round);
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--door-text);
+  }
+  .track-mini h3 { font-family: var(--serif); font-size: 1.25rem; color: var(--ink); }
+  .track-mini p { font-size: 0.92rem; line-height: 1.48; color: var(--ink-2); flex: 1; }
+  .track-mini .go { font-family: var(--round); font-weight: 700; font-size: 0.92rem; color: var(--door-text); }
+</style>
+</head>
+<body class="door--contribute">
+
+<header class="mast">
+  <div class="wrap mast-row">
+    <a class="logo" href="/" aria-label="CoAuthor home">
+      <svg class="logo-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><defs><linearGradient id="q2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="q-c-hi"/><stop offset=".55" class="q-c-mid"/><stop offset="1" class="q-c-lo"/></linearGradient><linearGradient id="q2y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="q-c-belly"/><stop offset="1" class="q-c-belly-lo"/></linearGradient><radialGradient id="q2c"><stop offset="0" class="q-c-cheek"/><stop offset="1" class="q-c-cheek" stop-opacity="0"/></radialGradient></defs><clipPath id="q2t"><rect width="96" height="96" rx="24"/></clipPath><g clip-path="url(#q2t)"><rect width="96" height="96" class="q-f-tile"/><circle cx="48" cy="40" r="34" class="q-f-ring"/><g transform="translate(-2 10) scale(.42)"><path d="M120 18C172 18 198 64 196 124 194 188 162 252 120 256 78 252 46 188 44 124 42 64 68 18 120 18Z" fill="url(#q2b)"/><ellipse cx="120" cy="186" rx="48" ry="60" fill="url(#q2y)"/><path d="M52 150Q18 168 28 222 54 218 68 188Z" class="q-f-limb"/><path d="M188 150Q222 168 212 222 186 218 172 188Z" class="q-f-limb"/><path d="M64 168Q120 200 176 168L184 192Q120 222 56 192Z" class="q-f-scarf"/><path d="M74 178v16M96 184v18M120 187v18M144 184v18M166 177v16" class="q-s-stripe" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="74" cy="130" r="18" fill="url(#q2c)"/><circle cx="166" cy="130" r="18" fill="url(#q2c)"/><g class="q-eye"><ellipse cx="100" cy="104" rx="18" ry="20" class="q-f-belly"/><circle cx="102" cy="108" r="8" class="q-f-iris"/><circle cx="99" cy="104" r="3" class="q-f-belly"/></g><g class="q-eye"><ellipse cx="140" cy="104" rx="18" ry="20" class="q-f-belly"/><circle cx="138" cy="108" r="8" class="q-f-iris"/><circle cx="135" cy="104" r="3" class="q-f-belly"/></g><path d="M101 130Q120 148 139 130 134 154 120 154 106 154 101 130Z" class="q-f-beak"/><path d="M109 142Q120 150 131 142" class="q-s-beak" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M110 22q-2-12 6-15-1 9 4 12zM126 21q3-11 12-10-6 6-3 11z" class="q-f-hi"/></g></g></svg>
+      <span class="logo-word">Co<b>Author</b></span>
+    </a>
+    <nav class="mast-nav" aria-label="Main">
+      <a href="/learn/" class="door--learn">Learn</a>
+      <a href="/parents/" class="door--parents">Parents</a>
+      <a href="/teach/" class="door--teach">Teach</a>
+      <a href="/contribute/" aria-current="page" class="door--contribute">Contribute</a>
+      <a href="/blog/" class="door--contribute">Blog</a>
+    </nav>
+    <div class="top-actions">
+      <button class="pill-btn" id="themeBtn" type="button">Dark</button>
+      <a class="btn btn--small" href="/coauthor/?from=org-nav">Open the app</a>
+    </div>
+  </div>
+</header>
+
+<div class="top">
+  <div class="top-row">
+    <div class="track-switch" aria-label="Guide tracks">
+      <a class="track-tab" href="./index.html">Guide Hub</a>
+      <a class="track-tab" href="./windows-setup.html">1. Windows Setup</a>
+      <a class="track-tab" href="./author-course.html">2. Author a Course</a>
+      <a class="track-tab" href="./github-publish.html">3. Publish on GitHub</a>
+      <a class="track-tab is-active" href="./showcase.html">Showcase</a>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="hero--showcase">
+    <div class="wrap-sc">
+      <a class="crumb" href="/contribute/">&larr; Back to Contribute</a>
+      <p class="eyebrow">Volunteer Showcase &middot; Real Receipts</p>
+      <h1 class="headline">
+        A full Class 10 Science chapter built for $0 on free AI.
+        <span class="turn">With every wart, rate limit, and QA fix disclosed.</span>
+      </h1>
+      <p class="lede">
+        We ran <strong>CBSE Class 10 Science, Chapter 1 (Chemical Reactions and Equations)</strong> through
+        CoAuthor Kit on OpenCode&rsquo;s free tier inside our public Docker container. Five lessons, 30 interactive
+        simulations, and a 40-question adaptive practice bank &mdash; recorded live so you can inspect how it works.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-sc" href="https://coauthordeveloper.github.io/cbse10-chemical-reactions/">Play the Live Chapter &rarr;</a>
+        <a class="btn-sc btn-sc--ghost" href="https://coauthor-ed.github.io/coauthor/#/taste?src=https%3A%2F%2Fcoauthordeveloper.github.io%2Fcbse10-chemical-reactions%2Fmanifest.json&module=chemical-reactions">Try a Few Slides</a>
+        <a class="btn-sc btn-sc--ghost" href="/blog/03-zero-dollar-prologue/">Read the 7-Part Build Diary</a>
+        <a class="btn-sc btn-sc--ghost" href="https://github.com/coauthordeveloper/cbse10-chemical-reactions">GitHub Repo</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tinted">
+    <div class="wrap-sc">
+      <header class="sec-head">
+        <span class="sec-no">01</span>
+        <h2>The Receipt Card</h2>
+      </header>
+
+      <div class="receipt-grid">
+        <div class="receipt-stat">
+          <div class="receipt-val receipt-val--accent">$0.00</div>
+          <div class="receipt-lbl">Core Build API Cost</div>
+          <div class="receipt-sub">159 OpenCode free-tier sessions across 5 days (160.2M gross tokens, mostly cache reads).</div>
+        </div>
+        <div class="receipt-stat">
+          <div class="receipt-val">5 lessons</div>
+          <div class="receipt-lbl">30 Interactive Scenes</div>
+          <div class="receipt-sub">Canvas2D apparatus, inline SVG boards, 5 mini-games, 1 flagship <code>decision-problem@1</code>.</div>
+        </div>
+        <div class="receipt-stat">
+          <div class="receipt-val">40 / 40</div>
+          <div class="receipt-lbl">Adaptive Practice Bank</div>
+          <div class="receipt-sub">Blind-solved, audited with <code>Stage R</code> (42/43 agree), and approved (<code>151/151</code> files).</div>
+        </div>
+        <div class="receipt-stat">
+          <div class="receipt-val">0 FAIL</div>
+          <div class="receipt-lbl">Validation &amp; Polish</div>
+          <div class="receipt-sub"><code>validate.mjs</code> PASS, <code>polish-audit.mjs</code> <code>fail=0</code>, <code>dp-dump</code> 0/0.</div>
+        </div>
+      </div>
+
+      <div class="disclosure">
+        <strong>Full honesty disclosure:</strong> Free models (<code>deepseek-v4.1-flash-free</code>,
+        <code>hy4-flash-free</code>, <code>tinsel-alpha-free</code>) built ~98% of the chapter from scratch,
+        including two autonomous polish &amp; makeover passes. Before approval, a paid frontier agent
+        (<code>pro</code>) ran one final holistic screenshot audit, fixed 4 shared Kit bugs
+        (<code>ArcadeScene</code>, <code>ArcadeSortScene</code>, <code>SimLook</code>, <code>shoot.mjs</code>),
+        and applied 7 surgical last-mile edits + 4 one-line <code>SELF_CHECKING = true</code> flags.
+        Every defect caught there is now an upstream deterministic <code>FAIL</code> gate in CoAuthor Kit.
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap-sc">
+      <header class="sec-head">
+        <span class="sec-no">02</span>
+        <h2>Watch 8 Real Moments (Day 1&ndash;4 Terminal Timelapses)</h2>
+      </header>
+      <p style="color:var(--ink-2); margin-bottom:18px; max-width:46em; line-height:1.5;">
+        Every recording below was captured during the actual 5-day run inside <code>coauthor-container:v1</code>
+        and compressed with our VT100-verified <code>trim_cast.py</code> tool (99%+ smaller, exact terminal parity,
+        zero secrets). Pick a moment to play it right here:
+      </p>
+
+      <div class="moment-tabs" id="momentTabs" role="tablist"></div>
+
+      <div class="moment-card">
+        <div class="moment-meta">
+          <h3 id="momentTitle">Loading&hellip;</h3>
+          <span class="moment-pill" id="momentPill"></span>
+        </div>
+        <p class="moment-desc" id="momentDesc"></p>
+        <div class="moment-player-wrap">
+          <div class="moment-mount" id="momentMount"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tinted">
+    <div class="wrap-sc">
+      <header class="sec-head">
+        <span class="sec-no">03</span>
+        <h2>Before &amp; After: Turning Taste into Upstream <code>FAIL</code> Gates</h2>
+      </header>
+      <p style="color:var(--ink-2); margin-bottom:20px; max-width:48em; line-height:1.5;">
+        We tested the upgraded Kit on a brand-new chapter (<strong>CBSE Class 10 Ch 2: Acids, Bases and Salts, L01</strong>)
+        with zero human edits. Blocking spreadsheet-grid stubs and tall scrolling DOM boards upstream steered
+        even true free-tier <strong><code>opencode/deepseek-v4.1-flash-free</code></strong> into building a single-screen
+        clamped test-tube lab on the first pass (<code>28m 51s</code>, <code>check-scene</code> 0/0, <code>polish-audit</code> 0/0).
+      </p>
+
+      <div class="ab-grid">
+        <figure class="ab-card">
+          <span class="ab-tag">Before (Arm A &mdash; No Upstream Gate)</span>
+          <img src="/assets/img/showcase/arm-a-spreadsheet.png" alt="Arm A 36-cell indicator spreadsheet grid" loading="lazy">
+          <p>Unconstrained free models default to a 36-cell spreadsheet table with tall scrolling walls of buttons.</p>
+        </figure>
+        <figure class="ab-card">
+          <span class="ab-tag">After (Arm C &mdash; DeepSeek V4.1 Flash Free, Light)</span>
+          <img src="/assets/img/showcase/arm-c-deepseek-light.png" alt="Arm C DeepSeek V4.1 Flash Free clamped test tube light mode" loading="lazy">
+          <p>With upstream <code>FAIL</code> gates, <code>deepseek-v4.1-flash-free</code> builds a clamped test tube + 2-row signature strip on the first try.</p>
+        </figure>
+        <figure class="ab-card">
+          <span class="ab-tag">After (Arm C &mdash; tinsel-alpha-free, Light)</span>
+          <img src="/assets/img/showcase/arm-c-tinsel-light.png" alt="Arm C tinsel-alpha-free indicator bench light mode" loading="lazy">
+          <p><code>tinsel-alpha-free</code> clears the same gates in 6m 22s with zero mechanical polish debt.</p>
+        </figure>
+        <figure class="ab-card">
+          <span class="ab-tag">After (Arm C &mdash; DeepSeek V4.1 Flash Free, Dark)</span>
+          <img src="/assets/img/showcase/arm-c-deepseek-dark.png" alt="Arm C DeepSeek V4.1 Flash Free clamped test tube dark mode" loading="lazy">
+          <p>Semantic theme tokens work automatically in dark mode too &mdash; verified by Playwright before approval.</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap-sc">
+      <header class="sec-head">
+        <span class="sec-no">04</span>
+        <h2>Build One Chapter for Your Child</h2>
+      </header>
+      <div class="tracks-3">
+        <a class="track-mini" href="./windows-setup.html">
+          <span class="part">Track 1 &middot; ~20 min once</span>
+          <h3>Windows Setup</h3>
+          <p>Install WSL2 Ubuntu, Windows Terminal, and Docker Desktop step by step with spotlight screenshots.</p>
+          <span class="go">Start Track 1 &rarr;</span>
+        </a>
+        <a class="track-mini" href="./author-course.html">
+          <span class="part">Track 2 &middot; OS-Neutral</span>
+          <h3>Author &amp; Preview a Course</h3>
+          <p>Launch <code>coauthor-container:v1</code>, drop in a chapter PDF, direct the AI, and preview in your browser.</p>
+          <span class="go">Start Track 2 &rarr;</span>
+        </a>
+        <a class="track-mini" href="./github-publish.html">
+          <span class="part">Track 3 &middot; ~15 min</span>
+          <h3>Publish on GitHub</h3>
+          <p>Export a spotless static course, push safely with privacy guardrails, enable GitHub Pages, and play live.</p>
+          <span class="go">Start Track 3 &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="logo" href="/" aria-label="CoAuthor home">
+        <svg class="logo-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><clipPath id="q3t"><rect width="96" height="96" rx="24"/></clipPath><g clip-path="url(#q3t)"><rect width="96" height="96" class="q-f-tile"/><circle cx="48" cy="40" r="34" class="q-f-ring"/><g transform="translate(-2 10) scale(.42)"><path d="M120 18C172 18 198 64 196 124 194 188 162 252 120 256 78 252 46 188 44 124 42 64 68 18 120 18Z" fill="#4348bd"/><ellipse cx="120" cy="186" rx="48" ry="60" class="q-f-belly"/><path d="M64 168Q120 200 176 168L184 192Q120 222 56 192Z" class="q-f-scarf"/><ellipse cx="100" cy="104" rx="18" ry="20" class="q-f-belly"/><circle cx="102" cy="108" r="8" class="q-f-iris"/><ellipse cx="140" cy="104" rx="18" ry="20" class="q-f-belly"/><circle cx="138" cy="108" r="8" class="q-f-iris"/><path d="M101 130Q120 148 139 130 134 154 120 154 106 154 101 130Z" class="q-f-beak"/></g></g></svg>
+        <span class="logo-word">Co<b>Author</b></span>
+      </a>
+      <p class="foot-credit">Open source authoring kit. Built with Claude Code, OpenCode and Antigravity.</p>
+    </div>
+    <ul class="foot-links">
+      <li><a href="/learn/">Learn</a></li>
+      <li><a href="/parents/">Parents</a></li>
+      <li><a href="/teach/">Teach</a></li>
+      <li><a href="/contribute/">Contribute</a></li>
+      <li><a href="/blog/">Blog</a></li>
+    </ul>
+    <ul class="foot-links">
+      <li><a href="./index.html">Guide Hub</a></li>
+      <li><a href="./windows-setup.html">Part 1: Windows Setup</a></li>
+      <li><a href="./author-course.html">Part 2: Author a Course</a></li>
+      <li><a href="./github-publish.html">Part 3: Publish on GitHub</a></li>
+      <li><a href="./showcase.html">Volunteer Showcase</a></li>
+      <li><a href="https://github.com/coauthor-ed" rel="noopener">GitHub</a></li>
+      <li><a href="https://github.com/coauthor-ed/coauthor/discussions" rel="noopener">Discussions</a></li>
+      <li><a href="https://forms.gle/VUb3457AeTm86Uu78" rel="noopener">Contact us</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="./assets/asciinema-player.min.js"></script>
+<script>
+(() => {
+  /* Theme toggle matching guide */
+  const btn = document.getElementById("themeBtn");
+  const root = document.documentElement;
+  const saved = localStorage.getItem("coauthor-guide-theme");
+  if (saved === "dark") root.dataset.theme = "dark";
+  function syncTheme() {
+    const isDark = root.dataset.theme === "dark";
+    btn.textContent = isDark ? "Light" : "Dark";
+  }
+  syncTheme();
+  btn.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    localStorage.setItem("coauthor-guide-theme", root.dataset.theme);
+    syncTheme();
+  });
+
+  const MOMENTS = [
+    {
+      id: "install",
+      tab: "Day 1: Install",
+      title: "Day 1 — One-command container install & OpenCode check",
+      pill: "T-01-install.cast · 175 KB",
+      desc: "Running curl -fsSL https://coauthor-ed.github.io/v1/install | bash on a clean Windows 10 WSL2 machine, passing author-selftest, and launching OpenCode inside the container.",
+      src: "./media/casts/T-01-install.cast",
+      speed: 1.5
+    },
+    {
+      id: "stage1a",
+      tab: "Day 1: Stage 1a",
+      title: "Day 1 — Intake chapter_01.pdf and scan figures (Stage 1a)",
+      pill: "T-03-stage1a.cast · 113 KB (99.9% trimmed)",
+      desc: "OpenCode scans the 16-page NCERT PDF, extracts diagrams into FIGURES.md, and validates them — compressed from 5m 32s (80 MB raw) to a crisp 29s timelapse.",
+      src: "./media/casts/T-03-stage1a.cast",
+      speed: 1.35
+    },
+    {
+      id: "stage1b",
+      tab: "Day 1: Stage 1b",
+      title: "Day 1 — Human chooses the teaching arc (Stage 1b)",
+      pill: "T-04-stage1b.cast · 451 KB (99.4% trimmed)",
+      desc: "The AI proposes three course shapes; the human author picks the STEM progression and steers the outline before a single slide is written.",
+      src: "./media/casts/T-04-stage1b.cast",
+      speed: 1.5
+    },
+    {
+      id: "day1-quota",
+      tab: "Day 1: Free Cap",
+      title: "Day 1 — Lesson 1 Stage 2 & hitting DeepSeek's daily free cap",
+      pill: "T-04b-day1-quota.cast · 252 KB (99.7% trimmed)",
+      desc: "DeepSeek V4.1 Flash Free writes Lesson 1 blocks and questions until hitting the daily free-tier ceiling at 16.2M tokens ($0.00) — with every file safely checkpointed on disk.",
+      src: "./media/casts/T-04b-day1-quota.cast",
+      speed: 1.35
+    },
+    {
+      id: "day2-quota",
+      tab: "Day 2: Hy4 & Cap",
+      title: "Day 2 — Stage 3 on Hy4 Flash Free (vision 3-look + 429 cap)",
+      pill: "T-05a-day2-quota.cast · 794 KB (98.8% trimmed)",
+      desc: "Switching to hy4-flash-free for Stage 3: all 5 Lesson 1 scenes build and run, vision 3-look passes on 2 scenes, then Hy4 hits its daily 429 cap at 12.16M tokens ($0.00).",
+      src: "./media/casts/T-05a-day2-quota.cast",
+      speed: 1.4
+    },
+    {
+      id: "finish",
+      tab: "Day 3: L01 Done",
+      title: "Day 3 — Resuming with /kit-continue to finish Lesson 1 (5/5)",
+      pill: "T-05-L01-finish.cast · 207 KB (99.2% trimmed)",
+      desc: "Resuming cleanly after the quota reset: subagents run headless Playwright tests, render full-res light/dark screenshots, and pass vision 3-look on the remaining scenes.",
+      src: "./media/casts/T-05-L01-finish.cast",
+      speed: 1.4
+    },
+    {
+      id: "revise",
+      tab: "Day 3: /kit-revise",
+      title: "Day 3 — Applying human review note n1 with /kit-revise",
+      pill: "T-06-revise.cast · 766 KB",
+      desc: "After previewing Lesson 1 in localhost:9050/dashboard.html and filing review note n1, /kit-revise enlarges the text in LabelGameScene and re-verifies automatically.",
+      src: "./media/casts/T-06-revise.cast",
+      speed: 1.5
+    },
+    {
+      id: "day4-finish",
+      tab: "Day 4: Ch 1 Done",
+      title: "Day 4 — Wave 3 (L05 + Stage 4) finishing the chapter in 54m",
+      pill: "T-07-day4-finish.cast · 560 KB (99.3% trimmed)",
+      desc: "After Patch Rounds 1 and 2, Lesson 5 (7 scenes) + Stage 4 module export finish in 54m 47s at 1.77M tokens/scene (-59% vs Wave 1) — all 5 lessons done for $0.00.",
+      src: "./media/casts/T-07-day4-finish.cast",
+      speed: 1.4
+    }
+  ];
+
+  const tabsEl = document.getElementById("momentTabs");
+  const titleEl = document.getElementById("momentTitle");
+  const pillEl = document.getElementById("momentPill");
+  const descEl = document.getElementById("momentDesc");
+  const mountEl = document.getElementById("momentMount");
+  let activePlayer = null;
+
+  function selectMoment(idx) {
+    const m = MOMENTS[idx];
+    tabsEl.querySelectorAll(".moment-tab").forEach((b, i) => {
+      b.classList.toggle("is-active", i === idx);
+      b.setAttribute("aria-selected", i === idx ? "true" : "false");
+    });
+    titleEl.textContent = m.title;
+    pillEl.textContent = m.pill;
+    descEl.textContent = m.desc;
+    if (activePlayer && typeof activePlayer.dispose === "function") {
+      try { activePlayer.dispose(); } catch {}
+    }
+    mountEl.innerHTML = "";
+    activePlayer = AsciinemaPlayer.create(m.src, mountEl, {
+      fit: "width",
+      speed: m.speed,
+      idleTimeLimit: 1.5,
+      theme: "asciinema",
+      poster: "npt:0:03"
+    });
+  }
+
+  MOMENTS.forEach((m, i) => {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "moment-tab";
+    b.role = "tab";
+    b.textContent = m.tab;
+    b.addEventListener("click", () => selectMoment(i));
+    tabsEl.appendChild(b);
+  });
+
+  const reqClip = new URLSearchParams(location.search).get("clip");
+  const initIdx = reqClip ? Math.max(0, MOMENTS.findIndex(m => m.id === reqClip)) : 0;
+  selectMoment(initIdx);
+})();
+</script>
+</body>
+</html>

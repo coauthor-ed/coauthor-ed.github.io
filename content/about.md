@@ -25,4 +25,4 @@ Built with Claude Code, OpenCode and Antigravity. Open-source libraries are list
 
 ## Contact
 
-[Contact form](FORM_URL_CONTACT) - [GitHub](GITHUB_ORG_URL)
+[Contact form](FORM_URL_CONTACT) - [GitHub Discussions](GITHUB_DISCUSSIONS_URL) - [GitHub](GITHUB_ORG_URL)

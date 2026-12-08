@@ -27,12 +27,24 @@ export function parseBlocks(body) {
   const blocks = [];
   let para = null;
   let list = null;
+  let fence = null;
   const flush = () => {
     if (para) { blocks.push({ type: 'p', lines: para }); para = null; }
     if (list) { blocks.push(list); list = null; }
   };
   for (const raw of lines) {
     const line = raw.trimEnd();
+    if (fence) {
+      if (/^```/.test(line.trim())) {
+        blocks.push({ type: 'code', lang: fence.lang, text: fence.lines.join('\n') });
+        fence = null;
+      } else {
+        fence.lines.push(raw.replace(/\r$/, ''));
+      }
+      continue;
+    }
+    const fmStart = /^```([\w-]*)\s*$/.exec(line.trim());
+    if (fmStart) { flush(); fence = { lang: fmStart[1] || 'bash', lines: [] }; continue; }
     if (!line.trim()) { flush(); continue; }
     const h = /^(#{1,4})\s+(.*)$/.exec(line);
     if (h) { flush(); blocks.push({ type: 'h', level: h[1].length, text: h[2].trim() }); continue; }
@@ -47,6 +59,18 @@ export function parseBlocks(body) {
     if (/^<a id="[\w-]+"><\/a>$/.test(line.trim())) {
       flush();
       blocks.push({ type: 'anchor', id: /id="([\w-]+)"/.exec(line)[1] });
+      continue;
+    }
+    if (/^\|.+\|$/.test(line.trim())) {
+      flush();
+      const cells = line.trim().slice(1, -1).split('|').map((c) => c.trim());
+      const prev = blocks[blocks.length - 1];
+      if (/^[-:\s|]+$/.test(line.trim())) {
+        if (prev && prev.type === 'table') prev.hasHeader = true;
+        continue;
+      }
+      if (prev && prev.type === 'table') prev.rows.push(cells);
+      else blocks.push({ type: 'table', hasHeader: false, rows: [cells] });
       continue;
     }
     const ul = /^\s*[-*]\s+(.*)$/.exec(line);
@@ -96,6 +120,7 @@ export function inline(src, ctx = {}) {
   const stash = [];
   const keep = (html) => { stash.push(html); return '\u0000' + (stash.length - 1) + '\u0000'; };
   let s = src.replace(/<!--([\s\S]*?)-->/g, (_, c) => keep(ctx.comment ? ctx.comment(c.trim()) : ''));
+  s = s.replace(/`([^`]+)`/g, (_, c) => keep('<code>' + esc(c) + '</code>'));
   s = smart(esc(s));
   const fmt = (t) => t
     .replace(/\*\*([^*]+(?:\*(?!\*)[^*]+)*)\*\*/g, '<strong>$1</strong>')
