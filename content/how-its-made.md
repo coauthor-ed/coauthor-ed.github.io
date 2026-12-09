@@ -60,4 +60,4 @@ A full lesson with a thinking layer and one decision problem cost us about 28 to
 
 ## Want to build with it?
 
-The kit is open source. Today it needs a technical setup: a computer, a code editor and an AI coding tool. [See how to help](/contribute/)
+The kit is open source — run it locally ($0, technical setup) or right in your browser with a paid AI plan. [See how to help](/contribute/)

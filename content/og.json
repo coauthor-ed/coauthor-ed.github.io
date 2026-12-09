@@ -93,5 +93,10 @@
   "title": "Epilogue: What our final paid check caught",
   "description": "And how we taught our free authoring kit to avoid those mistakes automatically — with before/after proof on a brand-new chapter.",
   "image": "OG_IMAGE_BLOG_09"
+ },
+ "blog-10": {
+  "title": "What if a parent doesn't want to install anything at all?",
+  "description": "How we turned a Class 10 Maths chapter PDF into 4 interactive lessons right inside Chrome with Gemini — no software, no coding, and no setup.",
+  "image": "OG_IMAGE_BLOG_10"
  }
 }

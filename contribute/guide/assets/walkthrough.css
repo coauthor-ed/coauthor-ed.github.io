@@ -714,7 +714,7 @@ a:hover { text-decoration-color: currentColor; }
 .stage-btn:hover { border-color: var(--ink); background: var(--paper); }
 .stage-btn.is-active { background: var(--brand); border-color: var(--brand); color: var(--on-brand); }
 
-.stage-viewport { flex: 1; min-height: 0; position: relative; overflow: hidden; }
+.stage-viewport { flex: 1; min-height: 0; position: relative; overflow: hidden; container-type: size; }
 .layer { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; padding: 1.2rem; }
 .layer.is-active { display: flex; }
 
@@ -740,8 +740,8 @@ a:hover { text-decoration-color: currentColor; }
 }
 .shot-card img {
   display: block;
-  max-width: 100%;
-  max-height: 100%;
+  max-width: calc(100cqw - 2.4rem);
+  max-height: calc(100cqh - 2.4rem);
   width: auto;
   height: auto;
   object-fit: contain;
@@ -782,6 +782,7 @@ a:hover { text-decoration-color: currentColor; }
 }
 .spot-tag--above { bottom: calc(100% + 7px); }
 .spot-tag--below { top: calc(100% + 7px); }
+.spot-tag--right { left: auto; right: 0; }
 
 /* Asciinema terminal frame */
 .cast-shell {

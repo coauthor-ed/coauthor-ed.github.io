@@ -52,6 +52,6 @@ Both light mode and dark mode passed every check automatically — no extra poli
 
 You do not need a paid AI plan or a weekend of developer setup to build an interactive chapter for your child. Pull the free container, pick one chapter, and follow our three calm tracks.
 
-<!-- pager: /blog/08-zero-dollar-day-4-extra/ | Day 4 (Extra): Practice bank & 14-scene makeover || /blog/03-zero-dollar-prologue/ | Start again: Prologue -->
+<!-- pager: /blog/08-zero-dollar-day-4-extra/ | Day 4 (Extra): Practice bank & 14-scene makeover || /blog/10-zero-install-gemini-tasks/ | Next: Building a chapter with zero installs (Gemini Tasks) -->
 
 [Play the live chapter](https://coauthordeveloper.github.io/cbse10-chemical-reactions/) [Try a few slides](https://coauthor-ed.github.io/coauthor/#/taste?src=https%3A%2F%2Fcoauthordeveloper.github.io%2Fcbse10-chemical-reactions%2Fmanifest.json&module=chemical-reactions) [Watch the real recordings](/contribute/guide/showcase.html) [Start the 3-Track Authoring Guide](/contribute/guide/) [GitHub source](https://github.com/coauthordeveloper/cbse10-chemical-reactions)

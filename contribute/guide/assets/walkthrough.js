@@ -38,6 +38,7 @@
     const layerCast  = document.getElementById("layerCast");
     const layerVideo = document.getElementById("layerVideo");
     const layerDiag  = document.getElementById("layerDiagram");
+    const defaultDiagramHtml = layerDiag ? layerDiag.innerHTML : "";
     const stageImg   = document.getElementById("stageImg");
     const shotCard   = document.getElementById("shotCard");
     const castMount  = document.getElementById("castMount");
@@ -122,7 +123,9 @@
       if (currentFocus.label) {
         spotTag.textContent = currentFocus.label;
         spotTag.style.display = "block";
-        spotTag.className = "spot-tag " + (currentFocus.y < 16 ? "spot-tag--below" : "spot-tag--above");
+        spotTag.className = "spot-tag "
+          + (currentFocus.y < 16 ? "spot-tag--below" : "spot-tag--above")
+          + (currentFocus.x + currentFocus.w > 78 ? " spot-tag--right" : "");
       } else {
         spotTag.style.display = "none";
       }
@@ -510,6 +513,9 @@
       } else {
         activeCastUrl = null;
         pauseAllMedia(null);
+        if (layerDiag) {
+          layerDiag.innerHTML = m.html || defaultDiagramHtml;
+        }
         layerDiag.classList.add("is-active");
         updateSpotlight(null);
       }
@@ -549,6 +555,7 @@
     nextBtn.onclick = () => {
       if (state.index < BEATS.length - 1) goTo(state.index + 1);
       else if (BEATS[state.index].handoff) location.href = BEATS[state.index].handoff.href;
+      else if (BEATS[state.index].nextHref) location.href = BEATS[state.index].nextHref;
       else openToc();
     };
 
@@ -590,7 +597,8 @@
     function buildAiHelpPrompt(symptomText) {
       const b = BEATS[state.index];
       const chap = CHAPTERS.find(c => c.id === b.chapter);
-      const osText = osAware ? OS_NAMES[state.os] : "Windows 10/11 (WSL2 Ubuntu + Docker Desktop)";
+      const osText = aiContext.environment || (osAware ? OS_NAMES[state.os] : "Windows 10/11 (WSL2 Ubuntu + Docker Desktop)");
+      const guidance = aiContext.promptGuidance || "Please help me troubleshoot step by step in plain English. For every command you suggest, tell me clearly WHICH terminal/window to run it in.";
       const doneSteps = BEATS.slice(1, state.index).map(step => {
         const ch = CHAPTERS.find(c => c.id === step.chapter);
         return `- [${ch ? ch.title : step.chapter}] ${step.title}`;
@@ -600,8 +608,8 @@
       const tipObj   = pickOs(b.tip);
 
       const lines = [
-        `I am following the CoAuthor authoring guide (${aiContext.guideName}; my computer is ${osText}; I may be non-technical).`,
-        "Please help me troubleshoot step by step in plain English. For every command you suggest, tell me clearly WHICH terminal/window to run it in.",
+        `I am following the CoAuthor authoring guide (${aiContext.guideName}; my setup is ${osText}; I am non-technical).`,
+        guidance,
         "",
         "Important rules of my setup (please do NOT violate these):",
         ...aiContext.rules.map(r => "- " + r),

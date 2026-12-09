@@ -11,6 +11,7 @@ True stories from building CoAuthor: why we made what we made, what worked, and 
 
 <!-- list: posts, newest first, draft: true posts hidden from the built site -->
 
+- [What if a parent doesn't want to install anything at all?](/blog/10-zero-install-gemini-tasks/) - tags: contribute, teach
 - [Epilogue: What our final paid check caught](/blog/09-zero-dollar-epilogue/) - tags: contribute, teach
 - [Day 4 (Extra): Going from "finished" to something a 15-year-old actually enjoys](/blog/08-zero-dollar-day-4-extra/) - tags: contribute, teach
 - [Day 4: Fixing our own kit, cutting effort in half, and finishing all 5 lessons for $0](/blog/07-zero-dollar-day-4/) - tags: contribute, teach
