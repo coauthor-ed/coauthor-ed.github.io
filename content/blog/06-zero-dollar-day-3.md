@@ -1,5 +1,5 @@
 ---
-title: Day 3: Watching the AI fix our review note, and reading our own logs
+title: Day 3: Watching a free model fix my note, and reading three days of logs
 slug: 06-zero-dollar-day-3
 path: /blog/06-zero-dollar-day-3/
 og: blog-06
@@ -8,28 +8,26 @@ tags: [contribute, teach]
 door: contribute
 ---
 
-# Day 3: Watching the AI fix our review note, and reading our own logs
+# Day 3: Watching a free model fix my note, and reading three days of logs
 
-*Part 3 of 7 in our build diary. Previous: [Day 2](/blog/05-zero-dollar-day-2/).*
+*Part 3 of 7. Previous: [Day 2](/blog/05-zero-dollar-day-2/).*
 
-Day 3 was when the whole workflow clicked.
+On Day 3 I ran resume first, which finished the remaining visual checks on Lesson 1's last three scenes. All five interactive activities were now done.
 
-First, one resume command finished verifying and visually checking the last three scenes of Lesson 1. All five interactive scenes were now complete.
+## Editing in plain English instead of touching code
 
-## Acting like an editor, not a coder
+Next I pointed the model at the review note I had left in the browser the night before.
 
-Next, we told the AI to read the review note we had left in the browser the evening before.
+It read my short note ("make the labels bigger"), found the right simulation file, bumped up the text size, re-ran the browser checks, and verified the updated screenshot. Seeing that loop work end to end on a `$0` model was honestly the moment I stopped worrying about whether non-coders would have to open JavaScript files to tweak a lesson.
 
-Watching a free model read a plain-English teacher note ("make the labels bigger"), find the exact simulation file, enlarge the text, re-run the browser tests, and confirm the new screenshot is the best argument for keeping humans as editors instead of prompt engineers. You do not need to touch a line of JavaScript to fix a lesson.
+<!-- cast: /contribute/guide/media/casts/T-06-revise.cast -- Day 3 recording (timelapse): the model reading my review note, enlarging labels in the sorting mini-game, and re-checking automatically. -->
 
-<!-- cast: /contribute/guide/media/casts/T-06-revise.cast -- Real Day 3 recording (timelapse): the AI reading our human review note, enlarging the labels in the sorting mini-game, and re-verifying automatically. -->
+## Starting Lesson 2, and finding out half the friction was my fault
 
-## Starting Lesson 2 — and an uncomfortable discovery
+With Lesson 1 feeling decent, I started Lesson 2 on `hy4-flash-free`. It wrote the whole lesson script using less than a third of the tokens Lesson 1 had burned, and got through three of the six interactive scenes before hitting another daily limit (`$0.00`).
 
-With Lesson 1 feeling solid, we started Lesson 2 on `hy4-flash-free`. It wrote the entire lesson script using more than three times less effort than Lesson 1 had taken, and built three of Lesson 2's six interactive scenes before hitting another daily free limit (`$0.00`).
+While waiting for the quota to reset, I actually sat down and read the full session logs from Days 1 to 3.
 
-While waiting for the limit to reset, we read through the full session logs from Days 1 to 3.
+That was a bit humbling. Roughly half the retries and wasted turns were not the free model being stubborn. They were small bugs and ambiguous instructions in my own authoring kit. Rather than hot-fixing things mid-lesson, I decided to finish Lesson 2 as my "before" baseline, and then clean up the kit properly before starting Lessons 3, 4, and 5.
 
-That revealed an uncomfortable truth: half the retries and wasted effort were not the free AI's fault at all. They were small bugs and unclear instructions in *our own authoring kit*. Instead of patching things mid-flight, we decided to finish Lesson 2 as our "before" baseline — and then fix our kit properly for Lessons 3, 4, and 5.
-
-<!-- pager: /blog/05-zero-dollar-day-2/ | Day 2: Visual checks & our first browser review || /blog/07-zero-dollar-day-4/ | Day 4: Fixing our kit & finishing all 5 lessons -->
+<!-- pager: /blog/05-zero-dollar-day-2/ | Day 2: Visual checks & my first browser review || /blog/07-zero-dollar-day-4/ | Day 4: Fixing the kit & finishing all 5 lessons -->

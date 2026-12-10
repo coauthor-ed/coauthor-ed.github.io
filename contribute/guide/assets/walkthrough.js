@@ -125,7 +125,7 @@
         spotTag.style.display = "block";
         spotTag.className = "spot-tag "
           + (currentFocus.y < 16 ? "spot-tag--below" : "spot-tag--above")
-          + (currentFocus.x + currentFocus.w > 78 ? " spot-tag--right" : "");
+          + (currentFocus.x + currentFocus.w > 64 ? " spot-tag--right" : "");
       } else {
         spotTag.style.display = "none";
       }
@@ -459,6 +459,8 @@
         m.kind === "diagram" ? " kind-dot--diagram" : ""
       );
 
+      const visualStage = document.querySelector(".visual-stage");
+      if (visualStage) visualStage.classList.toggle("is-diagram", m.kind === "diagram");
       [layerImage, layerCast, layerVideo, layerDiag].forEach(l => l.classList.remove("is-active"));
       stopSyncLoop();
 
@@ -482,13 +484,13 @@
         shotCard.style.animation = "";
         stageImg.src = m.src;
         stageImg.alt = m.label || b.title;
-        addStageBtn("\u2922 Zoom", () => openZoom(m.src, pickOs(m.foot) || b.title), false);
+        addStageBtn("Zoom", () => openZoom(m.src, pickOs(m.foot) || b.title), false);
         updateSpotlight(m.focus || null);
         setTimeout(() => updateSpotlight(), 60);
       } else if (m.kind === "cast") {
         layerCast.classList.add("is-active");
         showCast(m);
-        addStageBtn("\u21ba Replay", () => seekActiveCast(m.startAt || 0), false);
+        addStageBtn("Replay", () => seekActiveCast(m.startAt || 0), false);
         const initFocus = (b.chapters && b.chapters[0]) ? b.chapters[0].focus : (m.focus || null);
         updateSpotlight(initFocus);
         setTimeout(() => updateSpotlight(), 260);
@@ -549,6 +551,7 @@
       state.visited[clamped] = true;
       saveState();
       renderBeat();
+      if (window.innerWidth <= 960) window.scrollTo({ top: 0, behavior: "instant" });
     }
 
     prevBtn.onclick = () => goTo(state.index - 1);
@@ -776,6 +779,14 @@
       try { localStorage.setItem("coauthor-guide-theme", theme); } catch {}
       applyTheme(theme);
     };
+
+    /* Collapse footer link groups on mobile (< 720px), expand on desktop */
+    const footMq = window.matchMedia("(max-width: 719px)");
+    function syncFooterGroups() {
+      document.querySelectorAll(".foot-group").forEach(d => { d.open = !footMq.matches; });
+    }
+    syncFooterGroups();
+    footMq.addEventListener("change", syncFooterGroups);
 
     /* Private-network / localhost-only Author Picker (?edit=1)
        Never loads on public domains like coauthor-ed.github.io; author-picker.js is excluded from publish. */

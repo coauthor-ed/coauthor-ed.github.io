@@ -10,31 +10,29 @@ door: contribute
 
 # Can a parent build a full Class 10 Science chapter for $0?
 
-*Part 0 of 7 in our build diary. Want to see the finished result first? [Play the live chapter](https://coauthordeveloper.github.io/cbse10-chemical-reactions/) or [try a few slides](https://coauthor-ed.github.io/coauthor/#/taste?src=https%3A%2F%2Fcoauthordeveloper.github.io%2Fcbse10-chemical-reactions%2Fmanifest.json&module=chemical-reactions).*
+*Part 0 of 7. If you just want to look at what came out of this experiment, the finished chapter is live at [Chemical Reactions and Equations](https://coauthordeveloper.github.io/cbse10-chemical-reactions/) (or you can [try a few slides](https://coauthor-ed.github.io/coauthor/#/taste?src=https%3A%2F%2Fcoauthordeveloper.github.io%2Fcbse10-chemical-reactions%2Fmanifest.json&module=chemical-reactions)).*
 
-If you ask a parent or teacher to help build free interactive lessons for children, the first barrier is rarely willingness. It is the weekend tax: installing half a dozen developer tools on a laptop, wrestling with setup errors, and then paying for an AI subscription just to see if the whole thing works.
+Whenever I ask another parent or a teacher whether they would try making an interactive lesson for CoAuthor, the hesitation is almost never about whether the idea makes sense. It is the setup friction. Nobody wants to spend a Saturday installing half a dozen tools, debugging version mismatches, and then putting a credit card into an AI provider just to find out whether the workflow even works.
 
-We wanted to test a simpler promise. Could someone start on a plain Windows laptop, run one setup command, and turn a real textbook chapter into a full interactive course using **only free AI models**?
+So I decided to test it myself under the tightest constraints I could think of. I didn't have a spare Windows laptop lying around, so I spun up an existing Windows 10 VM I had from earlier, used the same one-command container setup I published for everyone else, and tried to build a complete Class 10 Science chapter using only free AI models.
 
-Not a two-slide toy demo. A complete Class 10 Science chapter — five lessons, interactive lab simulations, questions that check understanding, and a 40-question practice bank — built in the open over a few days.
+I wanted a real chapter, not a tiny demo: five lessons, interactive simulations, conceptual questions, and a 40-question practice bank, built over a few evenings.
 
-## Why we picked Chemical Reactions and Equations
+## Why I picked Chapter 1
 
-We looked at the Class 10 NCERT Science textbook and weighed three chapters: *Carbon and its Compounds*, *Magnetic Effects of Electric Current*, and *Chemical Reactions and Equations*.
+I flipped through the Class 10 NCERT Science book and narrowed it down to three candidates: *Carbon and its Compounds*, *Magnetic Effects of Electric Current*, and *Chemical Reactions and Equations*.
 
-*Carbon and its Compounds* is huge — seven long lessons, too big for a first free-tier trial. *Magnetic Effects* relies heavily on 3D hand rules and curved magnetic field lines, which free AI models still struggle to draw cleanly from scratch.
+*Carbon and its Compounds* is huge (seven long lessons), which felt like too much for a first free-tier test. *Magnetic Effects* needs a lot of 3D right-hand-rule diagrams and curved field lines, and free models still struggle to draw those cleanly.
 
-**Chapter 1 — Chemical Reactions and Equations** hit the sweet spot. It is 16 pages of foundational chemistry, and our open-source authoring kit already comes with ready-made building blocks for test tubes, flasks, molecules, and pan balances, plus a list of common student misconceptions (like thinking a burning candle loses mass into thin air).
+**Chapter 1 (Chemical Reactions and Equations)** made more sense. It is 16 pages of core chemistry, and the authoring kit already has reusable parts for glassware, molecules, and balances, plus notes on common student mix-ups (like assuming a burning candle loses mass into thin air).
 
-## Our four ground rules
+## Four rules I set for myself
 
-Before running a single command, we wrote down four rules:
+1. **Use the exact public container.** No local tweaks or secret scripts, just the same free Docker setup anyone can pull with one command.
+2. **Stick to `$0` free models for the build.** I used free models on OpenCode (`deepseek-v4.1-flash-free`, `hy4-flash-free`, `tinsel-alpha-free`) and accepted their daily rate limits instead of reaching for a paid key.
+3. **Record the actual terminal sessions.** Waiting spinners, retries, and pauses included.
+4. **Keep an honest log.** If something broke, or if I leaned on a paid model at the end for anything, I would write down exactly what it touched.
 
-1. **Use the exact public setup.** No hidden shortcuts — everything runs inside the same free Docker box any volunteer can pull with one command.
-2. **Stick to `$0` free AI for the build.** We used free models on OpenCode (`deepseek-v4.1-flash-free`, `hy4-flash-free`, `tinsel-alpha-free`) and lived with their daily rate limits instead of switching to a paid key.
-3. **Record the real terminals.** So anyone curious can watch what actually happens, waiting spinners and all.
-4. **Keep an honest receipt.** If something breaks, or if we use a paid model at the very end for anything, we say so plainly.
+<!-- pager: || /blog/04-zero-dollar-day-1/ | Day 1: One-command install & my first free limit -->
 
-<!-- pager: || /blog/04-zero-dollar-day-1/ | Day 1: One-command install & our first free limit -->
-
-[Watch the real recordings](/contribute/guide/showcase.html) [Try the 3-Track Authoring Guide](/contribute/guide/)
+[Watch the recordings](/contribute/guide/showcase.html) [Open the local authoring guide](/contribute/guide/)

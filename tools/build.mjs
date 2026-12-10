@@ -580,8 +580,10 @@ function layout(page, body, ctx, footer) {
   const fDoors = CFG.nav.map((n) => '<li><a href="' + n.href + '">' + esc(n.label) + '</a></li>').join('');
   const foot = '<footer class="foot"><div class="wrap foot-grid">'
     + '<div class="foot-brand">' + logo + '<p class="foot-credit">' + ctx.inl(footer.credit) + '</p></div>'
-    + '<ul class="foot-links">' + fDoors + '</ul><ul class="foot-links">' + fLinks + '</ul>'
-    + '</div></footer>';
+    + '<details class="foot-group" open><summary class="foot-head">Explore CoAuthor</summary><ul class="foot-links">' + fDoors + '</ul></details>'
+    + '<details class="foot-group" open><summary class="foot-head">More &amp; Community</summary><ul class="foot-links">' + fLinks + '</ul></details>'
+    + '</div></footer>'
+    + '<script>(()=>{const m=matchMedia("(max-width:719px)"),s=()=>document.querySelectorAll(".foot-group").forEach(d=>{d.open=!m.matches});s();m.addEventListener("change",s);})();</script>';
 
   const loader = ctx.hasEmbed ? '<template id="quill-loader">' + quillLoader() + '</template>' : '';
   return head + '\n<body class="' + body.cls + '">\n' + header + '\n<main id="main">\n' + body.html + '\n</main>\n' + foot + loader + '\n</body>\n</html>\n';

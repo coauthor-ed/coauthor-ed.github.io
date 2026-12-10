@@ -85,13 +85,13 @@ outline and goes nowhere, and `--strict` fails.
 | Placeholder | Value in site.config.json | Used on |
 |---|---|---|
 | FLAME_AND_SEED_URL | https://coauthor-ed.github.io/flame-and-seed/ | /courses/flame-and-seed/ |
-| FORM_URL_CONTACT | https://forms.gle/VUb3457AeTm86Uu78 | /404.html /about/ /contribute/ / /how-its-made/ /learn/ /parents/ /partners/ /teach/ /courses/flame-and-seed/ /blog/03-zero-dollar-prologue/ /blog/04-zero-dollar-day-1/ /blog/05-zero-dollar-day-2/ /blog/06-zero-dollar-day-3/ /blog/07-zero-dollar-day-4/ /blog/08-zero-dollar-day-4-extra/ /blog/09-zero-dollar-epilogue/ /blog/10-zero-install-gemini-tasks/ /blog/ |
+| FORM_URL_CONTACT | https://forms.gle/VUb3457AeTm86Uu78 | /404.html /about/ /contribute/ / /how-its-made/ /learn/ /parents/ /partners/ /teach/ /courses/flame-and-seed/ /blog/03-zero-dollar-prologue/ /blog/04-zero-dollar-day-1/ /blog/05-zero-dollar-day-2/ /blog/06-zero-dollar-day-3/ /blog/07-zero-dollar-day-4/ /blog/08-zero-dollar-day-4-extra/ /blog/09-zero-dollar-epilogue/ /blog/10-zero-install-gemini-tasks/ /blog/11-inside-gemini-canvas-preview/ /blog/ |
 | FORM_URL_CONTRIBUTE | https://forms.gle/VUb3457AeTm86Uu78 | /contribute/ |
 | FORM_URL_PARTNERS | https://forms.gle/VUb3457AeTm86Uu78 | /partners/ |
 | FORM_URL_POLL01 | NOT SET | - |
 | FORM_URL_TEACH | https://forms.gle/VUb3457AeTm86Uu78 | /teach/ |
 | GITHUB_DISCUSSIONS_URL | https://github.com/coauthor-ed/coauthor/discussions | /about/ /contribute/ |
-| GITHUB_ORG_URL | https://github.com/coauthor-ed | /404.html /about/ /contribute/ / /how-its-made/ /learn/ /parents/ /partners/ /teach/ /courses/flame-and-seed/ /blog/03-zero-dollar-prologue/ /blog/04-zero-dollar-day-1/ /blog/05-zero-dollar-day-2/ /blog/06-zero-dollar-day-3/ /blog/07-zero-dollar-day-4/ /blog/08-zero-dollar-day-4-extra/ /blog/09-zero-dollar-epilogue/ /blog/10-zero-install-gemini-tasks/ /blog/ |
+| GITHUB_ORG_URL | https://github.com/coauthor-ed | /404.html /about/ /contribute/ / /how-its-made/ /learn/ /parents/ /partners/ /teach/ /courses/flame-and-seed/ /blog/03-zero-dollar-prologue/ /blog/04-zero-dollar-day-1/ /blog/05-zero-dollar-day-2/ /blog/06-zero-dollar-day-3/ /blog/07-zero-dollar-day-4/ /blog/08-zero-dollar-day-4-extra/ /blog/09-zero-dollar-epilogue/ /blog/10-zero-install-gemini-tasks/ /blog/11-inside-gemini-canvas-preview/ /blog/ |
 | PARENT_GUIDE_BACKUP_URL | /coauthor/#/guides/backing-up-progress | /parents/ |
 | PARENT_GUIDE_COURSE_SOURCE_URL | /coauthor/#/guides/adding-a-course-source | /parents/ |
 | PARENT_GUIDE_DASHBOARD_URL | /coauthor/#/guides/reading-the-parent-dashboard | /parents/ |

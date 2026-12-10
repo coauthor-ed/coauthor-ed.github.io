@@ -1,5 +1,5 @@
 ---
-title: What if a parent doesn't want to install anything at all?
+title: Trying to build a full Maths chapter without installing anything on my laptop
 slug: 10-zero-install-gemini-tasks
 path: /blog/10-zero-install-gemini-tasks/
 og: blog-10
@@ -8,71 +8,54 @@ tags: [contribute, teach]
 door: contribute
 ---
 
-# What if a parent doesn't want to install anything at all?
+# Trying to build a full Maths chapter without installing anything on my laptop
 
-How we turned a Class 10 Maths chapter PDF into 4 interactive lessons right inside Chrome — no software, no coding, and no setup.
+After finishing the `$0` Science chapter, I wanted to see if someone could build and share a whole chapter purely inside Chrome using Gemini Tasks.
 
-*See the finished chapter first: [Class 10 Maths — Chapter 2: Polynomials](https://coauthor-cbse10-polynomials.netlify.app/) (4 lessons, 28 interactive activities) or [try a few slides right now](https://coauthor-ed.github.io/coauthor/#/taste?src=https%3A%2F%2Fcoauthor-cbse10-polynomials.netlify.app%2Fmanifest.json&module=ch02-polynomials).*
+*If you want to look at what came out of this experiment first, the finished chapter is live at [Class 10 Maths — Chapter 2: Polynomials](https://coauthor-cbse10-polynomials.netlify.app/) (4 lessons, 28 interactive graphs and activities), or you can [try a few slides](https://coauthor-ed.github.io/coauthor/#/taste?src=https%3A%2F%2Fcoauthor-cbse10-polynomials.netlify.app%2Fmanifest.json&module=ch02-polynomials).*
 
-In our earlier diary, we showed how a parent built a full Class 10 Science chapter for `$0`.
+After I finished the `$0` Science chapter and showed it to a few parents and teachers, I kept getting the same reaction: "That's neat, except I'm not installing Docker."
 
-There was just one catch: you still had to install tools on your laptop first. For most parents and teachers, that is where the idea stops.
+Fair enough. Even a one-command setup is a non-starter if you just want to help your child with one tricky school chapter on a Sunday afternoon.
 
-So we tried something much simpler. **What if all you needed was a web browser, a chapter PDF, and a Gemini plan you already use?**
+Since a lot of people already pay for a Google AI plan, I decided to see if I could get the whole CoAuthor workflow running purely inside a browser using **Gemini Tasks**.
 
-## Wait — what is Gemini Tasks?
+## Quick note on what Gemini Tasks actually is
 
-Regular Gemini chat just writes text answers. **Gemini Tasks** is different: it gives Gemini a private helper computer in the cloud so it can actually create lesson files, inspect every slide, and hand you a finished chapter.
+If you only use regular Gemini chat, it just writes text replies. **Gemini Tasks** is different: it gives Gemini a small cloud computer behind the scenes so it can actually create lesson files, check layouts, and hand you a finished download.
 
-*Quick check before you start:* regular free Gmail Gemini usually does not include the **remote computer** setting (it won't appear in Settings). You need a paid Google AI plan that includes it — otherwise, our `$0` local guide on the [Guide Hub](/contribute/guide/) is the free alternative.
+One catch I want to mention up front: if you are on a regular free Gmail account, you probably will not see the **remote computer** setting in Gemini Settings. It needs an eligible paid Google AI plan. If you don't have that, the `$0` local setup on the [Guide Hub](/contribute/guide/) is still the free option.
 
-## What it actually feels like
+## Solving the two annoying parts
 
-You never write code. You never install an app. You act like the teacher, and Gemini does the building.
+Getting Gemini to write lesson files in the cloud turned out to be the easy half. The two things that usually force people into technical tools are **previewing** and **sharing**.
 
-1. **Flip one switch in Gemini** so it can fetch CoAuthor's free lesson toolkit.
-2. **Upload a chapter PDF** and pick how you want it taught (straight through, mystery-first, or story-led).
-3. **Play Lesson 1 right next to your chat** — leave everyday notes like *"too wordy"* or *"make this hint simpler"*.
-4. **Drop one finished `.zip` file online** to get a shareable link for your child or class.
+First, I needed a way to actually play a draft lesson without running anything on my own laptop. So I added a private browser preview mode to CoAuthor that opens right inside Gemini's **Canvas** panel. Nothing gets uploaded anywhere — it unpacks the draft right inside your browser tab. I could click through every slide, tap **+ Note** on anything that felt confusing, copy all my notes in one click, and paste them right back into the chat. When I wanted a wider screen, tapping **New tab** popped the exact same draft into a full browser window.
 
-## Seeing your lesson live — right inside Gemini
+<!-- compare: /contribute/guide/media/screenshots/gemini/04-canvas-live.png | Clicking through Lesson 1 inside Gemini Canvas | /contribute/guide/media/screenshots/gemini/05-newtab-live.png | Popping the same draft into a full browser tab -->
 
-While you are editing, your chapter stays completely private.
+Second was sharing. CoAuthor is just a free learning app, not a file host, so a finished chapter needs a normal web link before your child can open it on a phone. I taught the kit to strip out the original PDF, add a simple welcome page, and pack everything into one `.zip` file. Dragging that `.zip` onto **Netlify Drop** (`app.netlify.com/drop`) without even unzipping it gave me a live page in about ten seconds, and renaming Netlify's random link to `coauthor-cbse10-polynomials.netlify.app` took another fifteen seconds on their free plan.
 
-Gemini opens the **real CoAuthor lesson** right beside your chat. You click through every slide like a student, tap **+ Note** on anything that feels off, and send all your notes back in one click.
+<!-- compare: /contribute/guide/media/screenshots/gemini/06-netlify-drop.png | Dropping the finished .zip onto Netlify Drop | /contribute/guide/media/screenshots/gemini/07-live-course-page.png | The live welcome page that comes up a few seconds later -->
 
-Want a bigger screen? One tap on **New tab** opens the exact same draft full-width.
+## What actually happened on my first Maths chapter
 
-<!-- compare: /contribute/guide/media/screenshots/gemini/04-canvas-live.png | Real CoAuthor preview running right inside Gemini | /contribute/guide/media/screenshots/gemini/05-newtab-live.png | One click on New tab opens the same draft full-screen -->
+To test the whole thing for real, I uploaded the Class 10 Maths PDF for **Chapter 2: Polynomials** and worked through it strictly in the browser: flipping the setting, picking a mystery-first outline, reviewing Lesson 1 in Canvas, letting Gemini build Lessons 2–4, and dropping the final `.zip` onto Netlify.
 
-## Sharing it in 10 seconds
+The finished chapter has **4 lessons, 50 slides, and 28 interactive activities**.
 
-CoAuthor is a free learning app — it does not lock up or store your files. So when your chapter is ready, it needs a simple web link your child's phone can open.
+Honestly, though, this first run took more back-and-forth review rounds than I wanted. A few specific things tripped it up, so I went back and fixed them in the kit right after:
 
-Gemini packs your finished chapter into one neat **`.zip` file** (leaving your original PDF out).
+- **Overlapping labels on graphs.** On my first run, Gemini couldn't take screenshots of its own drawings yet (its default cloud browser blocked local preview links), so crowded axis labels slipped through to me. I figured out how to wire up a separate headless browser already sitting on its cloud machine, so future runs now take Light and Dark screenshots and catch overlaps themselves before showing me a lesson.
+- **A few broken maths inputs.** Some step-by-step algebra blanks used the wrong answer format, and a couple of coordinate graphs drew too narrow. I added automatic checks for all of those so they get caught before Lesson 1 ever opens.
+- **Duplicate review notes.** After copying my notes into chat, the old notes stayed open in the preview bar and I accidentally pasted them twice on the next round. I added a **Mark as sent** button right after **Copy for AI** so each round starts clean.
 
-You drag that `.zip` straight onto **Netlify Drop** (`app.netlify.com/drop`) — no unzipping needed. Ten seconds later, your chapter has a live welcome page with big **Try a Sample** and **Add to CoAuthor** buttons.
+## Where things stand now
 
-<!-- compare: /contribute/guide/media/screenshots/gemini/06-netlify-drop.png | Drag your finished .zip onto Netlify Drop — zero unzipping | /contribute/guide/media/screenshots/gemini/07-live-course-page.png | 10 seconds later: a live welcome page ready to share -->
+It is still not magic — you do have to read through Lesson 1 like a parent or teacher and push back when an explanation feels dry or too wordy. That part is kind of the point anyway.
 
-## What we learned on our first real chapter
+If you have a Gemini plan with Tasks and want to try turning one school chapter into interactive lessons without installing anything, I wrote up the exact steps (including a plain-English explanation of `.zip` files and free web hosting) in the Browser Guide.
 
-We tested this entire flow on **Class 10 Maths — Chapter 2: Polynomials**. The live chapter has **4 lessons, 50 slides, and 28 interactive graphs and activities**.
+<!-- pager: /blog/09-zero-dollar-epilogue/ | Previous: What my final paid check caught || /blog/11-inside-gemini-canvas-preview/ | Under the hood: how the Gemini Canvas preview bridge works -->
 
-To be completely honest, our first run took several rounds of review and fixes. Here is what tripped it up — and what we fixed right after so the next parent has a smoother ride:
-
-| What needed extra fixes the first time | How we fixed it for next time |
-|---|---|
-| **Crowded labels on maths graphs.** Gemini couldn't preview how its own drawings looked yet, so overlapping numbers slipped through to us. | Gemini now takes its own Light and Dark screenshots of every activity and fixes crowded labels before showing you a lesson. |
-| **A few glitchy maths inputs.** A couple of step-by-step algebra answers and narrow graph boxes misbehaved on the first draft. | Added automatic safety checks so those mistakes are caught and fixed before Lesson 1 ever opens. |
-| **Old notes stayed in the list.** After copying notes to Gemini, it was easy to paste the same note twice in the next round. | Added a one-click **Mark as sent** button right after **Copy for AI** so each review round stays tidy. |
-
-## Try it yourself
-
-We wrote a calm, plain-English walkthrough made specifically for parents and teachers — no coding terms, and every step explained from scratch (including what `.zip` files and free web hosting mean).
-
-Pick a chapter your child finds tricky, open Chrome, and try building Lesson 1.
-
-<!-- pager: /blog/09-zero-dollar-epilogue/ | Previous: What our final paid check caught || /blog/03-zero-dollar-prologue/ | Back to the $0 build diary -->
-
-[Play Class 10 Polynomials live](https://coauthor-cbse10-polynomials.netlify.app/) [Try a few slides](https://coauthor-ed.github.io/coauthor/#/taste?src=https%3A%2F%2Fcoauthor-cbse10-polynomials.netlify.app%2Fmanifest.json&module=ch02-polynomials) [Open the Browser Guide (Nothing to Install)](/contribute/guide/gemini-tasks.html) [See all authoring guides](/contribute/guide/)
+[Play Class 10 Polynomials live](https://coauthor-cbse10-polynomials.netlify.app/) [Try a few slides](https://coauthor-ed.github.io/coauthor/#/taste?src=https%3A%2F%2Fcoauthor-cbse10-polynomials.netlify.app%2Fmanifest.json&module=ch02-polynomials) [Open the Browser Guide](/contribute/guide/gemini-tasks.html) [See all authoring guides](/contribute/guide/)

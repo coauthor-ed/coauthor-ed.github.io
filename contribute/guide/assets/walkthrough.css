@@ -280,9 +280,49 @@ a:hover { text-decoration-color: currentColor; }
 .foot-grid { display: grid; gap: 24px 40px; }
 @media (min-width: 720px) { .foot-grid { grid-template-columns: 1.5fr 1fr 1fr; } }
 .foot-credit { max-width: 24em; margin-top: 10px; color: var(--ink-3); font-size: 0.96rem; }
+.foot-head {
+  list-style: none;
+  font-family: var(--round);
+  font-size: 0.82rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+  margin-bottom: 6px;
+}
+.foot-head::-webkit-details-marker { display: none; }
+@media (min-width: 720px) { .foot-head { pointer-events: none; } }
 .foot-links { list-style: none; padding: 0; }
 .foot-links a { display: inline-flex; align-items: center; min-width: 44px; min-height: 40px; color: var(--ink); font-weight: 700; text-decoration: none; }
 .foot-links a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+@media (max-width: 719px) {
+  .foot { padding-block: 22px 32px; }
+  body.is-wizard .foot { padding-bottom: 108px; }
+  .foot-grid { gap: 12px; }
+  .foot-credit { margin-top: 8px; font-size: 0.9rem; }
+  .foot-group {
+    background: var(--card);
+    border: 1.5px solid var(--rule);
+    border-radius: 14px;
+    padding: 0 14px;
+  }
+  .foot-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0;
+    padding: 11px 0;
+    cursor: pointer;
+    color: var(--ink);
+    font-size: 0.9rem;
+    letter-spacing: 0.02em;
+    text-transform: none;
+  }
+  .foot-head::after { content: "+"; font-size: 1.15rem; font-weight: 700; color: var(--brand-ink); }
+  .foot-group[open] .foot-head::after { content: "\2212"; }
+  .foot-group .foot-links { padding: 4px 0 10px; border-top: 1px solid var(--rule); }
+  .foot-group .foot-links a { min-height: 36px; font-size: 0.92rem; }
+}
 
 /* ================= WIZARD TOP CHROME ================= */
 .top {
@@ -412,6 +452,8 @@ a:hover { text-decoration-color: currentColor; }
 
 /* Left: Editorial Narrative Card (flat-with-lip CoAuthor card) */
 .narr-pane {
+  min-width: 0;
+  overflow-wrap: anywhere;
   background: var(--card);
   border: 2px solid var(--rule-strong);
   border-radius: 22px;
@@ -614,7 +656,13 @@ a:hover { text-decoration-color: currentColor; }
 .chap-prog { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: transparent; }
 .chap-prog-fill { height: 100%; width: 0%; background: var(--brand); transition: width 0.22s linear; }
 
+.narr-copy code, .callout code, .chap-body code, .help-item code {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
 .callout {
+  min-width: 0;
+  overflow-wrap: anywhere;
   border-radius: 14px;
   padding: 0.7rem 0.88rem;
   font-size: 0.89rem;
@@ -689,6 +737,11 @@ a:hover { text-decoration-color: currentColor; }
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow: hidden;
+}
+.stage-kind > span:last-child {
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -897,9 +950,11 @@ a:hover { text-decoration-color: currentColor; }
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.6rem;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.6rem;
   min-height: 38px;
 }
+.stage-foot > span { min-width: 0; overflow-wrap: anywhere; }
 
 /* ================= BOTTOM WIZARD BAR ================= */
 .bottom {
@@ -1182,10 +1237,23 @@ a:hover { text-decoration-color: currentColor; }
   body.is-wizard { overflow: auto; height: auto; min-height: 100dvh; }
   .top { position: sticky; top: 0; }
   .seg-name { display: none; }
-  .stage-shell { grid-template-columns: minmax(0, 1fr); padding: 0.75rem 0.75rem 5.6rem; gap: 0.9rem; }
-  .visual-stage { order: -1; height: clamp(260px, 44dvh, 410px); }
-  .narr-pane { overflow: visible; padding: 1.05rem; }
-  .bottom { position: fixed; left: 0; right: 0; bottom: 0; }
+  .stage-shell { grid-template-columns: minmax(0, 1fr); padding: 0.75rem 0.75rem 7.6rem; gap: 0.85rem; }
+  .narr-pane { order: 0; overflow: visible; padding: 1rem; }
+  .cmd-pre { white-space: pre-wrap; word-break: break-word; font-size: 0.8rem; }
+  .visual-stage { order: 1; height: clamp(270px, 46dvh, 420px); }
+  .visual-stage.is-diagram { height: auto; }
+  .visual-stage.is-diagram .stage-viewport { overflow: visible; container-type: normal; }
+  .visual-stage.is-diagram #layerDiagram.is-active { position: static; padding: 0.75rem; }
+  .visual-stage.is-diagram .diagram-card { padding: 0.85rem; gap: 0.75rem; box-shadow: none; }
+  .bottom { position: fixed; left: 0; right: 0; bottom: 0; padding: 0.45rem 0.7rem 0.55rem; }
+  .bottom-row { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 0.4rem 0.5rem; }
+  .bottom-center { grid-column: 1 / -1; order: -1; justify-content: center; gap: 0.4rem; flex-wrap: wrap; }
+  #prevBtn { justify-self: start; }
+  #nextBtn { justify-self: end; max-width: 100%; white-space: normal; text-align: center; line-height: 1.2; padding: 0.48rem 0.85rem; font-size: 0.86rem; }
+  .beat-dots { display: none; }
+  .beat-counter { font-size: 0.78rem; }
+  .learn-btn, .help-btn { font-size: 0.75rem; padding: 0.2rem 0.58rem; white-space: nowrap; }
+  .spot-tag { font-size: 0.7rem; padding: 0.16rem 0.48rem; max-width: 190px; white-space: normal; text-align: center; }
   .flow-row { grid-template-columns: 1fr; }
   .flow-arrow { transform: rotate(90deg); justify-self: center; }
   .places-grid { grid-template-columns: 1fr; }
