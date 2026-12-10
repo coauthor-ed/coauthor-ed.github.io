@@ -5,6 +5,48 @@
 // fills in from its one EMBED_URL constant.
 (function () {
   'use strict';
+
+  // One-click copy for fenced code blocks on blog & docs pages.
+  [].slice.call(document.querySelectorAll('.code-block .code-copy')).forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var code = btn.closest('.code-block').querySelector('pre code');
+      if (!code) return;
+      var text = code.textContent || '';
+      var done = function () {
+        btn.textContent = 'Copied';
+        btn.classList.add('is-copied');
+        clearTimeout(btn._t);
+        btn._t = setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('is-copied'); }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) {}
+        ta.remove();
+      }
+    });
+  });
+
+  // Inline asciinema terminal recordings embedded in blog posts.
+  var casts = [].slice.call(document.querySelectorAll('.blog-cast-mount[data-cast]'));
+  if (casts.length && window.AsciinemaPlayer) {
+    casts.forEach(function (el) {
+      window.AsciinemaPlayer.create(el.getAttribute('data-cast'), el, {
+        fit: 'width',
+        speed: 1.4,
+        idleTimeLimit: 1.5,
+        theme: 'asciinema',
+        poster: 'npt:0:03'
+      });
+    });
+  }
+
   var slots = [].slice.call(document.querySelectorAll('.slot[data-src]'));
   if (!slots.length || !('IntersectionObserver' in window)) return;
 

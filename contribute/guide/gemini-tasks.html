@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser Guide (Nothing to Install) — CoAuthor</title>
+<link rel="stylesheet" href="./assets/walkthrough.css">
+<style>
+  /* Airy, mobile-first multi-step wizard (no cramped split-pane, no clipped boxes) */
+  body.wiz-page {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: var(--paper);
+  }
+
+  /* Slim step header right below masthead */
+  .wiz-bar {
+    background: var(--card);
+    border-bottom: 1.5px solid var(--rule);
+  }
+  .wiz-bar-inner {
+    width: min(760px, 100%);
+    margin-inline: auto;
+    padding: 10px clamp(14px, 4vw, 24px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .wiz-back-hub {
+    font-family: var(--round);
+    font-size: 0.86rem;
+    font-weight: 600;
+    color: var(--ink-2);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .wiz-back-hub:hover { color: var(--brand-ink); }
+  .wiz-prog-wrap {
+    flex: 1;
+    max-width: 260px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .wiz-prog-track {
+    flex: 1;
+    height: 7px;
+    border-radius: 999px;
+    background: var(--paper-deep);
+    border: 1px solid var(--rule-strong);
+    overflow: hidden;
+  }
+  .wiz-prog-fill {
+    height: 100%;
+    width: 9%;
+    background: var(--leaf);
+    border-radius: 999px;
+    transition: width 0.22s ease;
+  }
+  .wiz-step-count {
+    font-family: var(--round);
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--ink-3);
+    white-space: nowrap;
+  }
+
+  /* Single calm centered card area */
+  .wiz-main {
+    flex: 1;
+    width: min(760px, 100%);
+    margin-inline: auto;
+    padding: clamp(16px, 3vw, 28px) clamp(14px, 4vw, 24px) 24px;
+    display: flex;
+    flex-direction: column;
+  }
+  .wiz-card {
+    background: var(--card);
+    border: 2px solid var(--rule-strong);
+    border-radius: 22px;
+    padding: clamp(18px, 4vw, 30px);
+    box-shadow: 0 6px 0 var(--rule);
+    display: grid;
+    gap: 16px;
+    animation: wizIn 0.18s ease-out;
+  }
+  @keyframes wizIn {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .wiz-kicker {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .wiz-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--door-tint);
+    color: var(--door-text);
+    font-family: var(--round);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  .wiz-where {
+    font-family: var(--round);
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--ink-3);
+  }
+  .wiz-title {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.42rem, 1.12rem + 1.3vw, 1.95rem);
+    line-height: 1.14;
+    letter-spacing: -0.018em;
+    margin: 0;
+    color: var(--ink);
+  }
+  .wiz-lead {
+    margin: 0;
+    font-size: clamp(0.96rem, 0.93rem + 0.2vw, 1.04rem);
+    line-height: 1.54;
+    color: var(--ink-2);
+  }
+  .wiz-lead strong { color: var(--ink); }
+  .wiz-lead code {
+    font-size: 0.88em;
+    background: var(--paper-deep);
+    padding: 1px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--rule);
+    color: var(--ink);
+  }
+
+  /* Compact 4-pill overview strip */
+  .wiz-mini-flow {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 560px) {
+    .wiz-mini-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .wiz-mini-pill {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 11px;
+    border-radius: 14px;
+    background: var(--paper);
+    border: 1.5px solid var(--rule);
+  }
+  .wiz-mini-num {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--sun);
+    color: var(--sun-on);
+    border: 1.5px solid var(--sun-deep);
+    font-family: var(--round);
+    font-weight: 700;
+    font-size: 0.78rem;
+  }
+  .wiz-mini-pill strong { display: block; font-size: 0.84rem; color: var(--ink); line-height: 1.2; }
+  .wiz-mini-pill small { display: block; font-size: 0.74rem; color: var(--ink-2); margin-top: 1px; }
+
+  /* Simple 3-item checklist */
+  .wiz-checks {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .wiz-checks li {
+    display: grid;
+    grid-template-columns: 22px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    padding: 11px 13px;
+    border-radius: 14px;
+    background: var(--paper);
+    border: 1.5px solid var(--rule);
+    font-size: 0.93rem;
+    line-height: 1.45;
+    color: var(--ink-2);
+  }
+  .wiz-checks strong { color: var(--ink); }
+  .wiz-tick { width: 20px; height: 20px; margin-top: 2px; color: var(--leaf-ink); }
+
+  /* Clean natural-aspect screenshot card (NEVER slices or overflows) */
+  .wiz-fig {
+    margin: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1.5px solid var(--rule-strong);
+    background: var(--paper);
+  }
+  .wiz-fig-media {
+    background: #141524;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+  }
+  .wiz-fig img {
+    display: block;
+    max-width: 100%;
+    width: auto;
+    height: auto;
+    max-height: min(46vh, 390px);
+    object-fit: contain;
+    border-radius: 9px;
+    cursor: zoom-in;
+  }
+  .wiz-fig figcaption {
+    padding: 9px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    font-size: 0.82rem;
+    line-height: 1.38;
+    color: var(--ink-2);
+    border-top: 1px solid var(--rule);
+  }
+  .wiz-fig figcaption strong { color: var(--ink); }
+  .wiz-tap { flex: none; font-family: var(--round); font-size: 0.72rem; font-weight: 700; color: var(--brand-ink); }
+
+  /* Copy prompt box */
+  .wiz-prompt {
+    border-radius: 14px;
+    overflow: hidden;
+    border: 2px solid var(--ink);
+    background: #1a1c30;
+    color: #f3f4ff;
+  }
+  [data-theme="dark"] .wiz-prompt { border-color: var(--rule-strong); }
+  .wiz-prompt-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 9px 12px;
+    background: rgba(255, 255, 255, 0.06);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: var(--round);
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: #d6daff;
+  }
+  .wiz-prompt-pre {
+    margin: 0;
+    padding: 12px 14px;
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-word;
+    color: #f3f4ff;
+  }
+
+  /* 3 compact cards (plans / hosting analogies) */
+  .wiz-3col {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (max-width: 600px) { .wiz-3col { grid-template-columns: 1fr; } }
+  .wiz-mini-card {
+    background: var(--paper);
+    border: 1.5px solid var(--rule);
+    border-radius: 14px;
+    padding: 11px 12px;
+  }
+  .wiz-mini-card.is-rec { border: 2px solid var(--leaf); background: var(--card); }
+  .wiz-tag {
+    display: inline-block;
+    font-family: var(--round);
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: var(--paper-deep);
+    color: var(--ink-2);
+    margin-bottom: 5px;
+  }
+  .wiz-mini-card.is-rec .wiz-tag { background: var(--leaf); color: var(--on-leaf); }
+  .wiz-mini-card strong { display: block; font-size: 0.88rem; color: var(--ink); margin-bottom: 2px; }
+  .wiz-mini-card p { margin: 0; font-size: 0.81rem; line-height: 1.38; color: var(--ink-2); }
+
+  /* Subtle tip / links row */
+  .wiz-tip {
+    padding: 10px 13px;
+    border-radius: 12px;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    background: color-mix(in srgb, var(--sun) 16%, var(--paper));
+    border: 1.5px solid var(--sun-deep);
+    color: var(--ink-2);
+  }
+  .wiz-tip strong { color: var(--ink); }
+  .wiz-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    font-family: var(--round);
+    font-size: 0.88rem;
+    font-weight: 600;
+  }
+
+  /* Optional collapsible details (keeps every step super airy!) */
+  .wiz-more {
+    display: grid;
+    gap: 8px;
+  }
+  .wiz-more details {
+    background: var(--paper);
+    border: 1.5px solid var(--rule);
+    border-radius: 12px;
+    padding: 9px 13px;
+  }
+  .wiz-more summary {
+    cursor: pointer;
+    font-family: var(--round);
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ink);
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .wiz-more summary::-webkit-details-marker { display: none; }
+  .wiz-more summary::after { content: "+"; font-size: 1.05rem; color: var(--brand-ink); }
+  .wiz-more details[open] summary::after { content: "\2212"; }
+  .wiz-more-body {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--rule);
+    font-size: 0.86rem;
+    line-height: 1.48;
+    color: var(--ink-2);
+  }
+  .wiz-more-body strong { color: var(--ink); }
+  .wiz-more-body code { font-size: 0.88em; background: var(--paper-deep); padding: 1px 5px; border-radius: 5px; border: 1px solid var(--rule); }
+
+  /* Clean single-row footer (in normal flex flow — NEVER covers card text!) */
+  .wiz-foot {
+    position: sticky;
+    bottom: 0;
+    z-index: 20;
+    background: color-mix(in srgb, var(--paper) 94%, transparent);
+    backdrop-filter: blur(8px);
+    border-top: 1.5px solid var(--rule);
+  }
+  .wiz-foot-inner {
+    width: min(760px, 100%);
+    margin-inline: auto;
+    padding: 10px clamp(14px, 4vw, 24px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .wiz-dots {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .wiz-dot {
+    width: 8px;
+    height: 8px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--rule-strong);
+    cursor: pointer;
+    transition: width 0.2s ease, background 0.2s ease;
+  }
+  .wiz-dot.is-done { background: var(--leaf); }
+  .wiz-dot.is-cur  { width: 22px; background: var(--brand); }
+  @media (max-width: 440px) {
+    .wiz-dots { gap: 4px; }
+    .wiz-dot { width: 6px; height: 6px; }
+    .wiz-dot.is-cur { width: 16px; }
+  }
+</style>
+</head>
+<body class="page-door door--contribute wiz-page">
+
+<header class="mast">
+  <div class="wrap mast-row">
+    <a class="logo" href="/" aria-label="CoAuthor home">
+      <svg class="logo-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><defs><linearGradient id="q2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="q-c-hi"/><stop offset=".55" class="q-c-mid"/><stop offset="1" class="q-c-lo"/></linearGradient><linearGradient id="q2y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="q-c-belly"/><stop offset="1" class="q-c-belly-lo"/></linearGradient><radialGradient id="q2c"><stop offset="0" class="q-c-cheek"/><stop offset="1" class="q-c-cheek" stop-opacity="0"/></radialGradient></defs><clipPath id="q2t"><rect width="96" height="96" rx="24"/></clipPath><g clip-path="url(#q2t)"><rect width="96" height="96" class="q-f-tile"/><circle cx="48" cy="40" r="34" class="q-f-ring"/><g transform="translate(-2 10) scale(.42)"><path d="M120 18C172 18 198 64 196 124 194 188 162 252 120 256 78 252 46 188 44 124 42 64 68 18 120 18Z" fill="url(#q2b)"/><ellipse cx="120" cy="186" rx="48" ry="60" fill="url(#q2y)"/><path d="M52 150Q18 168 28 222 54 218 68 188Z" class="q-f-limb"/><path d="M188 150Q222 168 212 222 186 218 172 188Z" class="q-f-limb"/><path d="M64 168Q120 200 176 168L184 192Q120 222 56 192Z" class="q-f-scarf"/><path d="M74 178v16M96 184v18M120 187v18M144 184v18M166 177v16" class="q-s-stripe" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="74" cy="130" r="18" fill="url(#q2c)"/><circle cx="166" cy="130" r="18" fill="url(#q2c)"/><g class="q-eye"><ellipse cx="100" cy="104" rx="18" ry="20" class="q-f-belly"/><circle cx="102" cy="108" r="8" class="q-f-iris"/><circle cx="99" cy="104" r="3" class="q-f-belly"/></g><g class="q-eye"><ellipse cx="140" cy="104" rx="18" ry="20" class="q-f-belly"/><circle cx="138" cy="108" r="8" class="q-f-iris"/><circle cx="135" cy="104" r="3" class="q-f-belly"/></g><path d="M101 130Q120 148 139 130 134 154 120 154 106 154 101 130Z" class="q-f-beak"/><path d="M109 142Q120 150 131 142" class="q-s-beak" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M110 22q-2-12 6-15-1 9 4 12zM126 21q3-11 12-10-6 6-3 11z" class="q-f-hi"/></g></g></svg>
+      <span class="logo-word">Co<b>Author</b></span>
+    </a>
+    <nav class="mast-nav" aria-label="Main">
+      <a href="/learn/" class="door--learn">Learn</a>
+      <a href="/parents/" class="door--parents">Parents</a>
+      <a href="/teach/" class="door--teach">Teach</a>
+      <a href="/contribute/" aria-current="page" class="door--contribute">Contribute</a>
+      <a href="/blog/" class="door--contribute">Blog</a>
+    </nav>
+    <div class="top-actions">
+      <button class="pill-btn" id="themeBtn" type="button">Dark</button>
+      <a class="btn btn--small" href="/coauthor/?from=org-nav">Open the app</a>
+    </div>
+  </div>
+</header>
+
+<div class="wiz-bar">
+  <div class="wiz-bar-inner">
+    <a class="wiz-back-hub" href="./index.html">&larr; Guide Hub</a>
+    <div class="wiz-prog-wrap" aria-label="Guide progress">
+      <div class="wiz-prog-track"><div class="wiz-prog-fill" id="progFill"></div></div>
+      <span class="wiz-step-count" id="stepCount">1 / 11</span>
+    </div>
+    <button class="pill-btn" id="tocBtn" type="button">All steps</button>
+  </div>
+</div>
+
+<main class="wiz-main">
+  <article class="wiz-card" id="wizCard" aria-live="polite"></article>
+</main>
+
+<footer class="wiz-foot">
+  <div class="wiz-foot-inner">
+    <button class="btn btn--ghost btn--small" id="prevBtn" type="button">&larr; Back</button>
+    <div class="wiz-dots" id="wizDots" aria-label="Step dots"></div>
+    <button class="btn btn--small" id="nextBtn" type="button">Next &rarr;</button>
+  </div>
+</footer>
+
+<!-- All Steps Drawer -->
+<div class="backdrop" id="tocBackdrop"></div>
+<aside class="drawer" id="tocDrawer" aria-label="All steps">
+  <div class="drawer-head">
+    <h3>Browser Guide &middot; All steps</h3>
+    <button class="icon-btn" id="tocClose" type="button" aria-label="Close">&times;</button>
+  </div>
+  <div class="drawer-body" id="tocBody"></div>
+  <div class="drawer-foot">
+    <button class="btn btn--ghost btn--small" id="resetBtn" type="button" style="width:100%">Start from Step 1</button>
+  </div>
+</aside>
+
+<!-- Tap-to-Zoom Lightbox -->
+<div class="backdrop" id="zoomBackdrop">
+  <div class="zoom-box">
+    <button class="icon-btn zoom-close" id="zoomClose" type="button" aria-label="Close">&times;</button>
+    <img id="zoomImg" alt="">
+    <div class="zoom-cap" id="zoomCap"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const STORE_KEY = "coauthor-browser-guide-v2";
+  const TICK = `<svg class="wiz-tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg>`;
+
+  const STEPS = [
+    {
+      section: "Overview",
+      where: "Browser Only · Nothing to Install",
+      title: "Make interactive lessons right in Chrome",
+      lead: "Turn any chapter PDF into interactive CoAuthor lessons by chatting in plain English — no coding and no software to install.",
+      body: `
+        <div class="wiz-mini-flow">
+          <div class="wiz-mini-pill"><span class="wiz-mini-num">1</span><div><strong>Flip 1 switch</strong><small>In Gemini</small></div></div>
+          <div class="wiz-mini-pill"><span class="wiz-mini-num">2</span><div><strong>Upload PDF</strong><small>Pick a style</small></div></div>
+          <div class="wiz-mini-pill"><span class="wiz-mini-num">3</span><div><strong>Try &amp; tweak</strong><small>Leave notes</small></div></div>
+          <div class="wiz-mini-pill"><span class="wiz-mini-num">4</span><div><strong>Drop online</strong><small>Share in 10s</small></div></div>
+        </div>
+        <div class="wiz-links">
+          <a href="https://coauthor-cbse10-polynomials.netlify.app/" target="_blank" rel="noopener">See a live chapter built this way &rarr;</a>
+          <a href="/blog/10-zero-install-gemini-tasks/">Read the 90-second story &rarr;</a>
+        </div>`,
+      more: [
+        ["How is Gemini Tasks different from regular Gemini chat?",
+         "Normal Gemini chat just writes text replies. <strong>Gemini Tasks</strong> gives Gemini a private helper computer in the cloud so it can build real lesson files, check every slide, and hand you a shareable chapter."],
+        ["How long does one chapter take?",
+         "Roughly 45&ndash;90 minutes at your own pace &mdash; mostly clicking through lessons like a student while Gemini does the building."]
+      ],
+      nextLabel: "Let's go \u2192"
+    },
+    {
+      section: "Overview",
+      where: "Quick Check",
+      title: "3 things you need before starting",
+      lead: "Take 10 seconds to check you have these ready.",
+      body: `
+        <ul class="wiz-checks">
+          <li>${TICK}<span><strong>Any laptop or Chromebook</strong> with Chrome.</span></li>
+          <li>${TICK}<span><strong>A PDF of one chapter</strong> you want to turn into lessons.</span></li>
+          <li>${TICK}<span><strong>A paid Google AI plan</strong> with <em>Gemini Tasks &amp; remote computer</em>.</span></li>
+        </ul>
+        <div class="wiz-tip">
+          <strong>Using regular free Gmail?</strong> Free Gemini usually doesn't include the remote computer switch in Step 1. You can build for $0 using <a href="./index.html">Option B on the Guide Hub</a> instead!
+        </div>`,
+      more: [
+        ["Is my textbook PDF ever shared?",
+         "<strong>No.</strong> Gemini only reads it to match the syllabus topics. Everything is written fresh, and your PDF is automatically left out of every preview and download."]
+      ],
+      nextLabel: "Start Step 1 \u2192"
+    },
+    {
+      section: "1. Gemini Switch",
+      where: "gemini.google.com",
+      title: "Open Task settings in Gemini",
+      lead: "Open <code>gemini.google.com</code>, click <strong>Settings</strong> (bottom-left corner), and tap <strong>Task settings</strong>.",
+      shot: {
+        src: "./media/screenshots/gemini/01-gemini-menu.png",
+        cap: "Click <strong>Task settings</strong> under Preferences",
+        alt: "Gemini Settings menu showing Task settings under Preferences"
+      },
+      more: [
+        ["Don't see the left sidebar?",
+         "Tap the three-line menu icon in the top-left corner of Gemini to expand the sidebar, then tap <strong>Settings</strong> at the bottom left."],
+        ["Don't see \"Task settings\" at all?",
+         "Regular free Gmail accounts often don't include Gemini Tasks with a remote computer &mdash; it comes with eligible paid Google AI plans. Use <a href=\"./index.html\">Option B ($0)</a> on the Guide Hub instead."]
+      ]
+    },
+    {
+      section: "1. Gemini Switch",
+      where: "Gemini Task Settings",
+      title: "Turn ON remote computer access",
+      lead: "Scroll down and flip <strong>Network access for remote computer?</strong> to <strong>ON</strong> (blue). Then start a <strong>new chat</strong>.",
+      shot: {
+        src: "./media/screenshots/gemini/02-gemini-task-settings.png",
+        cap: "Switch <strong>Network access for remote computer?</strong> to <strong>ON</strong>",
+        alt: "Gemini Task settings showing Network access for remote computer toggled ON"
+      },
+      more: [
+        ["Why does Gemini need this switch?",
+         "It lets Gemini's cloud helper computer fetch CoAuthor's free toolkit and check every slide automatically. As Gemini notes, keep personal passwords out of AI chats."]
+      ]
+    },
+    {
+      section: "2. Upload PDF",
+      where: "New Gemini Chat",
+      title: "Attach your PDF & paste this message",
+      lead: "Tap <strong>+</strong> in a new Gemini chat to attach your chapter PDF, then tap <strong>Copy</strong> below and send.",
+      prompt: {
+        label: "Starter message (no editing needed)",
+        text: "Please turn my attached chapter PDF into an interactive course for CoAuthor, following the instructions in https://github.com/coauthor-ed/coauthor-kit (specifically START-REMOTE.md).\n\n- Download the kit directly on your remote computer and run its browser setup check first.\n- Use my PDF only to match the syllabus -- write all explanations, activities, and questions fresh (never copy textbook text or images, and never include the PDF in any preview or final download).\n- Level: school. Style: interactive (quill).\n- Start by reading the chapter and offering me 3 teaching plan options to choose from before building Lesson 1."
+      },
+      more: [
+        ["Making a college or adult course?",
+         "Just change <code>Level: school</code> to <code>Level: college</code> before hitting Send."],
+        ["Gemini asks permission to run a task?",
+         "That's normal &mdash; tap Allow so it can read your chapter and fetch the toolkit."]
+      ]
+    },
+    {
+      section: "2. Upload PDF",
+      where: "Gemini Chat",
+      title: "Pick how to teach the chapter",
+      lead: "Gemini will suggest 3 styles. Reply in plain English &mdash; it builds <strong>just Lesson 1 first</strong> so you can try the feel early.",
+      body: `
+        <div class="wiz-3col">
+          <div class="wiz-mini-card"><span class="wiz-tag">Plan A</span><strong>Straight Through</strong><p>Matches textbook order.</p></div>
+          <div class="wiz-mini-card is-rec"><span class="wiz-tag">Plan B · Best</span><strong>Mystery First</strong><p>Starts with a fun puzzle.</p></div>
+          <div class="wiz-mini-card"><span class="wiz-tag">Plan C</span><strong>Story / Game</strong><p>Hands-on mission.</p></div>
+        </div>`,
+      prompt: {
+        label: "Example reply (tweak freely in plain English)",
+        text: "Let's go with Plan B (mystery-first)! Aim for 15-20 minute lessons with interactive mini-games and clear step-by-step practice. Please build Lesson 1 first and open a live preview for me to try."
+      },
+      more: [
+        ["Can I ask for simpler wording or a specific age?",
+         "Yes! Talk to Gemini like a co-teacher, e.g., <em>\"Keep sentences short for a 13-year-old.\"</em>"]
+      ]
+    },
+    {
+      section: "3. Play & Notes",
+      where: "Gemini Canvas",
+      title: "Open your live Lesson 1 preview",
+      lead: "When Lesson 1 is ready, a panel called <strong>Canvas</strong> opens. Tap <strong>Start Preview</strong> (or <strong>Open Full Screen</strong>).",
+      shot: {
+        src: "./media/screenshots/gemini/03-canvas-start.png",
+        cap: "Tap <strong>Start Preview</strong> or <strong>Open Full Screen</strong>",
+        alt: "Gemini Canvas preview card showing Start Preview and Open Full Screen buttons"
+      },
+      more: [
+        ["Can anyone else see my draft right now?",
+         "<strong>No.</strong> It runs privately inside your own browser &mdash; nothing is uploaded or shared until Step 11."]
+      ]
+    },
+    {
+      section: "3. Play & Notes",
+      where: "Gemini Canvas",
+      title: "Play Lesson 1 & leave plain-English notes",
+      lead: "Click through like a student. Tap <strong>+ Note</strong> on anything you want changed, then tap <strong>Copy for AI</strong> &rarr; <strong>Mark as sent</strong> and paste into chat!",
+      shot: {
+        src: "./media/screenshots/gemini/04-canvas-live.png",
+        cap: "Tap <strong>+ Note</strong> on any slide (or <strong>New tab</strong> for full width)",
+        alt: "Real CoAuthor Lesson 1 running inside Gemini Canvas with + Note and New tab controls"
+      },
+      more: [
+        ["How does Gemini know which slide my note is about?",
+         "CoAuthor automatically stamps each note with the exact lesson and slide you were viewing &mdash; you never have to explain where it is."]
+      ]
+    },
+    {
+      section: "4. Finish Chapter",
+      where: "Gemini Chat + New Tab",
+      title: "Build the rest & check in a full tab",
+      lead: "Once Lesson 1 feels right, paste this short message. When the full chapter opens, tap <strong>New tab</strong> to flip through every lesson.",
+      prompt: {
+        label: "Send once Lesson 1 looks good",
+        text: "Lesson 1 feels great now -- thank you! Please go ahead and build the rest of the lessons in this chapter, matching the same tone, pacing, and visual quality we settled on in Lesson 1.\n\nPlease run all of CoAuthor's automatic layout and visual quality checks on every lesson, fix any issues you find, and open the full-chapter live preview when it's ready for my final review. (If you pause midway, just tell me where you stopped so I can reply \"continue\".)"
+      },
+      shot: {
+        src: "./media/screenshots/gemini/05-newtab-live.png",
+        cap: "Full browser tab: switch lessons (top left) &amp; test <strong>Phone</strong> / <strong>Dark theme</strong> (top right)",
+        alt: "Full-width browser tab showing CoAuthor Lesson 1 with lesson switcher, Desktop/Phone, and Dark theme buttons"
+      },
+      more: [
+        ["What if Gemini pauses halfway through?",
+         "All completed lessons stay saved in your chat &mdash; just reply <code>continue</code> and it picks up cleanly."]
+      ]
+    },
+    {
+      section: "5. Put Online",
+      where: "Plain-English Concept",
+      title: "What \"web hosting\" means (in 10 sec)",
+      lead: "Your finished chapter comes as one <strong><code>.zip</code></strong> file. To open it on a student's phone, it just needs a free web link.",
+      body: `
+        <div class="wiz-3col">
+          <div class="wiz-mini-card"><span class="wiz-tag">1. .zip file</span><strong>Sealed envelope</strong><p>Holds all your lessons in one neat download.</p></div>
+          <div class="wiz-mini-card"><span class="wiz-tag">2. Hosting</span><strong>Free home online</strong><p>Gives your chapter a real web link.</p></div>
+          <div class="wiz-mini-card is-rec"><span class="wiz-tag">3. Netlify Drop</span><strong>Drag &amp; done</strong><p>No unzipping &mdash; live in 10 seconds.</p></div>
+        </div>`,
+      shot: {
+        src: "./media/screenshots/gemini/06-netlify-drop.png",
+        cap: "<strong>app.netlify.com/drop</strong> &mdash; drag your <code>.zip</code> right onto <strong>Drop here</strong>",
+        alt: "Netlify Drop page showing Drag and drop to publish instantly"
+      },
+      more: [
+        ["Important: keep your link from expiring!",
+         "Guest drops disappear after 1 hour. Click <strong>Sign up / Log in</strong> (free with Google or email) on Netlify right after dropping to keep your link forever!"],
+        ["Can I rename Netlify's random web link?",
+         "Yes, for free! At <code>app.netlify.com</code>, click your site &rarr; <strong>Project configuration</strong> &rarr; <strong>Change project name</strong>. Both CoAuthor buttons update automatically."]
+      ]
+    },
+    {
+      section: "5. Put Online",
+      where: "Go Live!",
+      title: "Download, drop & share live!",
+      lead: "Paste this approval message, download the <code>.zip</code>, drag it onto <a href=\"https://app.netlify.com/drop\" target=\"_blank\" rel=\"noopener\"><strong>app.netlify.com/drop</strong></a> (don't unzip!), and sign into a free Netlify account.",
+      prompt: {
+        label: "Send to get your shareable .zip",
+        text: "I'm happy with the chapter and approve it for publishing! Please package the final shareable .zip following the final publishing step in START-REMOTE.md (double-checking that all quality checks pass and my original PDF is not included) and attach the finished .zip file here for me to download."
+      },
+      shot: {
+        src: "./media/screenshots/gemini/07-live-course-page.png",
+        cap: "10 seconds later: tap <strong>Try a Sample</strong> or <strong>Add to CoAuthor</strong>!",
+        alt: "Live CoAuthor chapter welcome page with Add to CoAuthor and Try a Sample buttons"
+      },
+      body: `
+        <div class="wiz-links">
+          <a href="https://coauthor-cbse10-polynomials.netlify.app/" target="_blank" rel="noopener">Try our real live example (Class 10 Polynomials) &rarr;</a>
+          <a href="/blog/10-zero-install-gemini-tasks/">Read the 90-second story &rarr;</a>
+        </div>`,
+      more: [
+        ["Already use GitHub? Can I use GitHub Pages instead?",
+         "Yes &mdash; unzip the folder, upload it to a public repo, and turn on <em>Settings &rarr; Pages</em>."],
+        ["Want your chapter featured in CoAuthor's library?",
+         "Share your live link via our <a href=\"https://forms.gle/VUb3457AeTm86Uu78\" target=\"_blank\" rel=\"noopener\">short volunteer form</a> or <a href=\"https://github.com/coauthor-ed/coauthor/discussions\" target=\"_blank\" rel=\"noopener\">CoAuthor Discussions</a>!"]
+      ],
+      nextLabel: "Guide Hub \u2192",
+      nextHref: "./index.html"
+    }
+  ];
+
+  /* State */
+  let state = { idx: 0, visited: { 0: true } };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORE_KEY) || "null");
+    if (saved && typeof saved.idx === "number") {
+      state.idx = Math.max(0, Math.min(STEPS.length - 1, saved.idx));
+      state.visited = Object.assign({ 0: true }, saved.visited || {});
+      state.visited[state.idx] = true;
+    }
+  } catch {}
+  function save() {
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({ idx: state.idx, visited: state.visited, total: STEPS.length })); } catch {}
+  }
+
+  /* DOM */
+  const card = document.getElementById("wizCard");
+  const progFill = document.getElementById("progFill");
+  const stepCount = document.getElementById("stepCount");
+  const dotsWrap = document.getElementById("wizDots");
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function render(scrollTop) {
+    const s = STEPS[state.idx];
+    const n = state.idx + 1;
+    const total = STEPS.length;
+
+    progFill.style.width = Math.round((n / total) * 100) + "%";
+    stepCount.textContent = `${n} / ${total}`;
+
+    let html = `
+      <div class="wiz-kicker">
+        <span class="wiz-badge">${s.section}</span>
+        <span class="wiz-where">${s.where}</span>
+      </div>
+      <h1 class="wiz-title">${s.title}</h1>
+      <p class="wiz-lead">${s.lead}</p>
+    `;
+
+    if (s.body && !s.prompt && !s.shot) html += s.body;
+    else if (s.body && (s.section === "2. Upload PDF" || s.section === "5. Put Online") && !s.nextHref) html += s.body;
+
+    if (s.prompt) {
+      html += `
+        <div class="wiz-prompt">
+          <div class="wiz-prompt-head">
+            <span>${s.prompt.label}</span>
+            <button class="copy-btn" type="button" id="wizCopyBtn">Copy</button>
+          </div>
+          <pre class="wiz-prompt-pre" id="wizPromptText">${esc(s.prompt.text)}</pre>
+        </div>`;
+    }
+
+    if (s.shot) {
+      html += `
+        <figure class="wiz-fig">
+          <div class="wiz-fig-media">
+            <img alt="${esc(s.shot.alt)}" id="wizShotImg">
+          </div>
+          <figcaption><span>${s.shot.cap}</span><span class="wiz-tap">Tap to zoom</span></figcaption>
+        </figure>`;
+    }
+
+    if (s.body && s.nextHref) html += s.body;
+
+    if (s.more && s.more.length) {
+      html += `<div class="wiz-more">` + s.more.map(([q, a]) => `
+        <details>
+          <summary>${q}</summary>
+          <div class="wiz-more-body">${a}</div>
+        </details>`).join("") + `</div>`;
+    }
+
+    card.style.animation = "none";
+    void card.offsetWidth;
+    card.style.animation = "";
+    card.innerHTML = html;
+
+    /* Copy binding */
+    const copyBtn = document.getElementById("wizCopyBtn");
+    if (copyBtn && s.prompt) {
+      copyBtn.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(s.prompt.text);
+          copyBtn.textContent = "Copied!";
+          copyBtn.classList.add("is-copied");
+          setTimeout(() => { copyBtn.textContent = "Copy"; copyBtn.classList.remove("is-copied"); }, 1500);
+        } catch { copyBtn.textContent = "Select & Copy"; }
+      };
+    }
+
+    /* Zoom binding */
+    const shotImg = document.getElementById("wizShotImg");
+    if (shotImg && s.shot) {
+      shotImg.src = s.shot.src;
+      shotImg.onclick = () => openZoom(s.shot.src, s.shot.alt);
+    }
+
+    /* Footer buttons & dots */
+    prevBtn.disabled = state.idx === 0;
+    const isLast = state.idx === total - 1;
+    nextBtn.textContent = s.nextLabel || (isLast ? "Done" : "Next \u2192");
+    nextBtn.className = "btn btn--small" + (isLast ? " btn--leaf" : "");
+
+    dotsWrap.innerHTML = "";
+    STEPS.forEach((st, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "wiz-dot" + (i === state.idx ? " is-cur" : state.visited[i] ? " is-done" : "");
+      b.title = `${i + 1}. ${st.title}`;
+      b.setAttribute("aria-label", `Go to step ${i + 1}: ${st.title}`);
+      b.onclick = () => goTo(i);
+      dotsWrap.appendChild(b);
+    });
+
+    if (scrollTop) window.scrollTo({ top: 0, behavior: "instant" });
+  }
+
+  function goTo(i) {
+    state.idx = Math.max(0, Math.min(STEPS.length - 1, i));
+    state.visited[state.idx] = true;
+    save();
+    render(true);
+  }
+
+  prevBtn.onclick = () => goTo(state.idx - 1);
+  nextBtn.onclick = () => {
+    const cur = STEPS[state.idx];
+    if (state.idx < STEPS.length - 1) goTo(state.idx + 1);
+    else if (cur.nextHref) location.href = cur.nextHref;
+  };
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { closeToc(); closeZoom(); return; }
+    if (document.querySelector(".backdrop.is-open, .drawer.is-open")) return;
+    if (e.key === "ArrowRight" && state.idx < STEPS.length - 1) goTo(state.idx + 1);
+    if (e.key === "ArrowLeft" && state.idx > 0) goTo(state.idx - 1);
+  });
+
+  /* All Steps Drawer */
+  const tocBackdrop = document.getElementById("tocBackdrop");
+  const tocDrawer = document.getElementById("tocDrawer");
+  const tocBody = document.getElementById("tocBody");
+  function openToc() {
+    tocBody.innerHTML = "";
+    let lastSec = "";
+    STEPS.forEach((st, i) => {
+      if (st.section !== lastSec) {
+        lastSec = st.section;
+        const h = document.createElement("div");
+        h.className = "toc-chap-title";
+        h.textContent = st.section;
+        tocBody.appendChild(h);
+      }
+      const btn = document.createElement("button");
+      btn.type = "button";
+      const vis = !!state.visited[i];
+      btn.className = "toc-item" + (i === state.idx ? " is-current" : "") + (vis ? " is-visited" : "");
+      btn.innerHTML = `<span class="toc-mark">${vis ? "\u2713" : (i + 1)}</span><span>${st.title}</span>`;
+      btn.onclick = () => { closeToc(); goTo(i); };
+      tocBody.appendChild(btn);
+    });
+    tocBackdrop.classList.add("is-open");
+    tocDrawer.classList.add("is-open");
+  }
+  function closeToc() { tocBackdrop.classList.remove("is-open"); tocDrawer.classList.remove("is-open"); }
+  document.getElementById("tocBtn").onclick = openToc;
+  document.getElementById("tocClose").onclick = closeToc;
+  tocBackdrop.onclick = closeToc;
+  document.getElementById("resetBtn").onclick = () => {
+    state = { idx: 0, visited: { 0: true } };
+    save();
+    closeToc();
+    render(true);
+  };
+
+  /* Tap-to-zoom lightbox */
+  const zoomBackdrop = document.getElementById("zoomBackdrop");
+  const zoomImg = document.getElementById("zoomImg");
+  const zoomCap = document.getElementById("zoomCap");
+  function openZoom(src, cap) { zoomImg.src = src; zoomImg.alt = cap || ""; zoomCap.textContent = cap || ""; zoomBackdrop.classList.add("is-open"); }
+  function closeZoom() { zoomBackdrop.classList.remove("is-open"); }
+  document.getElementById("zoomClose").onclick = closeZoom;
+  zoomBackdrop.onclick = e => { if (e.target === zoomBackdrop) closeZoom(); };
+
+  /* Theme toggle */
+  const themeBtn = document.getElementById("themeBtn");
+  const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  let theme = localStorage.getItem("coauthor-guide-theme") || (sysDark ? "dark" : "light");
+  function applyTheme(t) { document.documentElement.dataset.theme = t; themeBtn.textContent = t === "dark" ? "Light" : "Dark"; }
+  applyTheme(theme);
+  themeBtn.onclick = () => {
+    theme = theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("coauthor-guide-theme", theme); } catch {}
+    applyTheme(theme);
+  };
+
+  save();
+  render(false);
+})();
+</script>
+</body>
+</html>

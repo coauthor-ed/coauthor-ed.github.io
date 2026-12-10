@@ -13,9 +13,17 @@ The best lessons on CoAuthor were made by a parent for one child, then shared. Y
 
 <!-- doors: contribute / shipped -->
 
-- **The engine and the authoring kit**, open source on [GitHub](GITHUB_ORG_URL). Lessons are plain JSON files; the kit has briefs, checks and a preview. It needs a technical setup today: a computer, a code editor, and an AI coding tool.
+- **The engine and the authoring kit**, open source on [GitHub](GITHUB_ORG_URL). Run it locally with a technical setup ($0), or right in your browser with a paid AI plan.
 - **Proof of what one parent can build:** [The Flame and the Seed](/courses/flame-and-seed/) (261 lessons) and the Meaning Map.
 - **How we make lessons:** [A good prompt is not enough](/how-its-made/), the workshop of checks around the AI.
+- **Build for CoAuthor guide:** turn a chapter PDF into interactive lessons right in your web browser (nothing to install) via our [Parent & Teacher Browser Guide](/contribute/guide/gemini-tasks.html), or run locally for $0 with our [3-Part Local Authoring Guide](/contribute/guide/).
+
+## See real chapters built by parents
+
+We documented two complete Class 10 chapters end-to-end — one built **right in a web browser with zero installs**, and one built **locally for $0 on free-tier AI**:
+
+- **Zero-install browser build (Gemini Tasks):** [Class 10 Maths — Chapter 2: Polynomials](https://coauthor-cbse10-polynomials.netlify.app/) (4 lessons, 28 interactive simulations · [try a few slides](https://coauthor-ed.github.io/coauthor/#/taste?src=https%3A%2F%2Fcoauthor-cbse10-polynomials.netlify.app%2Fmanifest.json&module=ch02-polynomials) · [read how we built it](/blog/10-zero-install-gemini-tasks/) · [follow the Browser Guide](/contribute/guide/gemini-tasks.html)).
+- **$0 local build (Docker + free AI):** [Class 10 Science — Chemical Reactions and Equations](https://coauthordeveloper.github.io/cbse10-chemical-reactions/) (5 lessons, 40 practice questions · [try a few slides](https://coauthor-ed.github.io/coauthor/#/taste?src=https%3A%2F%2Fcoauthordeveloper.github.io%2Fcbse10-chemical-reactions%2Fmanifest.json&module=chemical-reactions) · [read the 7-part build diary](/blog/03-zero-dollar-prologue/) · [watch the real recordings](/contribute/guide/showcase.html) · [GitHub repo](https://github.com/coauthordeveloper/cbse10-chemical-reactions)).
 
 ## Ways to help
 
@@ -34,11 +42,10 @@ The best lessons on CoAuthor were made by a parent for one child, then shared. Y
 
 <!-- doors: contribute / coming -->
 
-- **Build for CoAuthor guide** and author guides on this site.
 - **The task menu** above, starting with question banks and test-teaching.
 - **Review a chapter,** which earns the chapter a "Reviewed by" label with your name.
 - **Method library:** publish a new way of coaching, for example a hint ladder for maths, for others to reuse.
 
 ## One thing to do
 
-[Pick a task](FORM_URL_CONTRIBUTE) - or start on [GitHub](GITHUB_ORG_URL).
+[Pick a task](FORM_URL_CONTRIBUTE) - [Ask on GitHub Discussions](GITHUB_DISCUSSIONS_URL) - or start on [GitHub](GITHUB_ORG_URL).

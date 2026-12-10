@@ -36,7 +36,7 @@ Before you check an answer, you tap how sure you are. A confident mistake is the
 A story course where chemistry and biology are one subject. A course on how AI reads, writes and draws, for 12 to 16 year olds. A college course, narrated in the lecturer's own words.
 
 **5. Made by parents and teachers. Open to remix.**
-Every lesson is planned and approved by a person. The engine and the courses are open source, so anyone can copy a lesson and change it for a child or a class. (Today this needs some technical setup.)
+Every lesson is planned and approved by a person. The engine and courses are open source — anyone can build or adapt a lesson locally ($0, technical setup) or right in a browser with a paid AI plan.
 
 **6. Free, no ads, no account, offline, private.**
 No sign-up. No ads. No tracking. Progress stays on your device. Lessons work without the internet once they are saved.

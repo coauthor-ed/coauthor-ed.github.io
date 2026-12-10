@@ -58,5 +58,50 @@
   "title": "A good prompt is not enough",
   "description": "A lecturer asked: can good prompts make the lessons? What it really took.",
   "image": "OG_IMAGE_BLOG_02"
+ },
+ "blog-03": {
+  "title": "Can a parent build a full Class 10 Science chapter for $0? (Prologue)",
+  "description": "Trying to build a full 5-lesson Class 10 Science chapter on a Windows 10 VM using only free AI models, with real terminal recordings and an honest log.",
+  "image": "OG_IMAGE_BLOG_03"
+ },
+ "blog-04": {
+  "title": "Day 1: One command to install, picking how to teach, and hitting my first free limit",
+  "description": "Pulling the container on a Windows 10 VM, picking the teaching order from the NCERT PDF, and hitting the first daily free quota without losing work.",
+  "image": "OG_IMAGE_BLOG_04"
+ },
+ "blog-05": {
+  "title": "Day 2: Switching free models, visual self-checks, and a bug in my own preview tool",
+  "description": "Building five chemistry simulations on a free vision model, letting it inspect its own screenshots, and fixing a preview QR bug I ran into.",
+  "image": "OG_IMAGE_BLOG_05"
+ },
+ "blog-06": {
+  "title": "Day 3: Watching a free model fix my note, and reading three days of logs",
+  "description": "Seeing a free model fix my plain-English browser review note, starting Lesson 2, and realizing half the friction came from bugs in my own kit.",
+  "image": "OG_IMAGE_BLOG_06"
+ },
+ "blog-07": {
+  "title": "Day 4: Cleaning up the kit, cutting effort in half, and finishing all 5 lessons for $0",
+  "description": "Fixing the kit bugs from Days 1 to 3, cutting token usage per lesson in half, and finishing all 5 lessons and 29 scenes for $0.",
+  "image": "OG_IMAGE_BLOG_07"
+ },
+ "blog-08": {
+  "title": "Day 4 (Extra): Going from passes checks to something a 15-year-old might actually enjoy",
+  "description": "Adding a steam-and-mass lab challenge, blind-testing questions, generating a 40-question practice bank, and redoing 14 plain scenes for $0.",
+  "image": "OG_IMAGE_BLOG_08"
+ },
+ "blog-09": {
+  "title": "Epilogue: What my final paid check caught",
+  "description": "The exact split between what $0 free models built and what one paid visual check caught, plus testing the new kit checks on a fresh chapter.",
+  "image": "OG_IMAGE_BLOG_09"
+ },
+ "blog-10": {
+  "title": "Trying to build a full Maths chapter without installing anything on my laptop",
+  "description": "My notes from building and sharing a 4-lesson Class 10 Polynomials chapter purely in Chrome with Gemini Tasks — including what went rough on the first run.",
+  "image": "OG_IMAGE_BLOG_10"
+ },
+ "blog-11": {
+  "title": "Under the hood: running a multi-file ES-module app live inside Gemini Canvas",
+  "description": "How I got Gemini's Canvas side panel to preview a multi-file web app privately using an iframe, postMessage, native DecompressionStream unzipping, and a Service Worker cache.",
+  "image": "OG_IMAGE_BLOG_11"
  }
 }

@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Author a course — CoAuthor Contribute</title>
+<link rel="stylesheet" href="./assets/walkthrough.css">
+<style>
+  /* Sibling page layout matching coauthor-ed.github.io/contribute/ */
+  .hero--door {
+    position: relative;
+    padding-block: clamp(28px, 4.5vw, 56px) clamp(24px, 3.8vw, 44px);
+    overflow: clip;
+  }
+  .hero--door::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(48% 92% at 90% 24%, var(--door-tint), transparent 72%);
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    color: var(--door-text);
+    font-family: var(--round);
+    font-weight: 600;
+    font-size: 0.96rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+  }
+  .eyebrow .i-door {
+    width: 38px;
+    height: 38px;
+    padding: 7px;
+    border-radius: 12px;
+    background: var(--door-ink);
+    color: var(--door-on);
+  }
+  .headline {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(2rem, 1.2rem + 3.4vw, 3.35rem);
+    line-height: 1.06;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+    max-width: 17em;
+  }
+  .headline--beats .beat { display: block; }
+  .headline--beats .beat + .beat { margin-top: 0.1em; }
+  .beat--turn { color: var(--door-text); }
+  .lede {
+    margin-top: 0.95em;
+    max-width: 36em;
+    color: var(--ink-2);
+    font-size: clamp(1.1rem, 1.02rem + 0.45vw, 1.32rem);
+    line-height: 1.48;
+  }
+  .crumb {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    margin-bottom: 14px;
+    font-family: var(--round);
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: var(--ink-2);
+  }
+
+  .sec { padding-block: clamp(24px, 3.6vw, 48px); }
+  .sec--tinted { background: var(--paper-deep); }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: clamp(18px, 2.5vw, 28px);
+    padding-top: 14px;
+    border-top: 2px solid var(--ink);
+  }
+  .sec-no {
+    flex: none;
+    color: var(--door-text);
+    font-family: var(--round);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+  }
+  .sec h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: clamp(1.55rem, 1.2rem + 1.5vw, 2.25rem);
+    line-height: 1.12;
+  }
+
+  /* Three track cards in exact CoAuthor door-card / cta flat-lip craft */
+  .tracks {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    align-items: stretch;
+  }
+  @media (max-width: 960px) { .tracks { grid-template-columns: 1fr; } }
+
+  .track-card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px 24px 22px;
+    border: 2px solid var(--door-line);
+    border-radius: 24px;
+    background: var(--card);
+    box-shadow: 0 7px 0 var(--door-line);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .track-card:hover { transform: translateY(-3px); box-shadow: 0 10px 0 var(--door-line); }
+  .track-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .track-part { font-family: var(--round); font-size: 0.82rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--door-text); }
+  .track-card h3 { font-size: 1.55rem; line-height: 1.15; }
+  .track-desc { color: var(--ink-2); font-size: 0.98rem; line-height: 1.52; }
+
+  .track-list { list-style: none; display: grid; gap: 8px; font-size: 0.93rem; color: var(--ink-2); }
+  .track-list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; align-items: start; }
+  .track-tick { width: 18px; height: 18px; margin-top: 3px; color: var(--leaf-ink); }
+  .track-list code { font-size: 0.86em; background: var(--paper-deep); padding: 1px 6px; border-radius: 5px; border: 1px solid var(--rule); }
+
+  .track-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1.5px solid var(--rule);
+    display: grid;
+    gap: 12px;
+  }
+  .track-prog-row { display: flex; justify-content: space-between; font-family: var(--round); font-size: 0.84rem; color: var(--ink-3); }
+  .track-bar { height: 8px; border-radius: 999px; background: var(--paper-deep); border: 1.5px solid var(--rule-strong); overflow: hidden; }
+  .track-bar-fill { height: 100%; width: 0%; background: var(--leaf); transition: width 0.3s ease; }
+
+  /* Exact .today list cards from contribute/index.html */
+  .today { display: grid; gap: 16px 22px; list-style: none; }
+  @media (min-width: 820px) { .today { grid-template-columns: repeat(3, 1fr); } }
+  .today li {
+    display: grid;
+    grid-template-columns: 32px 1fr;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 18px;
+    border: 1.5px solid var(--rule);
+    background: var(--card);
+    box-shadow: 0 4px 0 var(--rule);
+  }
+  .today .i-tick { width: 32px; height: 32px; padding: 6px; border-radius: 50%; background: var(--leaf); color: var(--on-leaf); }
+  .today p { color: var(--ink-2); font-size: 0.94rem; line-height: 1.48; }
+  .today strong { color: var(--ink); }
+</style>
+</head>
+<body class="page-door door--contribute">
+
+<!-- Exact org-site masthead (sibling of coauthor-ed.github.io/contribute/) -->
+<header class="mast">
+  <div class="wrap mast-row">
+    <a class="logo" href="/" aria-label="CoAuthor home">
+      <svg class="logo-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><defs><linearGradient id="q2b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="q-c-hi"/><stop offset=".55" class="q-c-mid"/><stop offset="1" class="q-c-lo"/></linearGradient><linearGradient id="q2y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="q-c-belly"/><stop offset="1" class="q-c-belly-lo"/></linearGradient><radialGradient id="q2c"><stop offset="0" class="q-c-cheek"/><stop offset="1" class="q-c-cheek" stop-opacity="0"/></radialGradient></defs><clipPath id="q2t"><rect width="96" height="96" rx="24"/></clipPath><g clip-path="url(#q2t)"><rect width="96" height="96" class="q-f-tile"/><circle cx="48" cy="40" r="34" class="q-f-ring"/><g transform="translate(-2 10) scale(.42)"><path d="M120 18C172 18 198 64 196 124 194 188 162 252 120 256 78 252 46 188 44 124 42 64 68 18 120 18Z" fill="url(#q2b)"/><ellipse cx="120" cy="186" rx="48" ry="60" fill="url(#q2y)"/><path d="M52 150Q18 168 28 222 54 218 68 188Z" class="q-f-limb"/><path d="M188 150Q222 168 212 222 186 218 172 188Z" class="q-f-limb"/><path d="M64 168Q120 200 176 168L184 192Q120 222 56 192Z" class="q-f-scarf"/><path d="M74 178v16M96 184v18M120 187v18M144 184v18M166 177v16" class="q-s-stripe" stroke-width="2.4" stroke-linecap="round" fill="none"/><circle cx="74" cy="130" r="18" fill="url(#q2c)"/><circle cx="166" cy="130" r="18" fill="url(#q2c)"/><path d="M104 80 Q100 78 96 80 Q88 82 80 84 Q88 80 96 78 Q102 76 104 80 Z" class="q-f-limb"/><path d="M136 80 Q140 78 144 80 Q152 82 160 84 Q152 80 144 78 Q138 76 136 80 Z" class="q-f-limb"/><g class="q-eye"><ellipse cx="100" cy="104" rx="18" ry="20" class="q-f-belly"/><g class="q-pupil"><circle cx="102" cy="108" r="8" class="q-f-iris"/><circle cx="99" cy="104" r="3" class="q-f-belly"/></g></g><g class="q-eye"><ellipse cx="140" cy="104" rx="18" ry="20" class="q-f-belly"/><g class="q-pupil"><circle cx="138" cy="108" r="8" class="q-f-iris"/><circle cx="135" cy="104" r="3" class="q-f-belly"/></g></g><path d="M101 130Q120 148 139 130 134 154 120 154 106 154 101 130Z" class="q-f-beak"/><path d="M109 142Q120 150 131 142" class="q-s-beak" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M110 22q-2-12 6-15-1 9 4 12zM126 21q3-11 12-10-6 6-3 11z" class="q-f-hi"/></g></g></svg>
+      <span class="logo-word">Co<b>Author</b></span>
+    </a>
+    <nav class="mast-nav" aria-label="Main">
+      <a href="/learn/" class="door--learn">Learn</a>
+      <a href="/parents/" class="door--parents">Parents</a>
+      <a href="/teach/" class="door--teach">Teach</a>
+      <a href="/contribute/" aria-current="page" class="door--contribute">Contribute</a>
+      <a href="/blog/" class="door--contribute">Blog</a>
+    </nav>
+    <div class="top-actions">
+      <button class="pill-btn" id="themeBtn" type="button">Dark</button>
+      <a class="btn btn--small" href="/coauthor/?from=org-nav">Open the app</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero--door">
+    <div class="wrap">
+      <a class="crumb" href="/contribute/">&larr; Back to Contribute</a>
+      <p class="eyebrow">
+        <svg class="i i-door" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M5.5 18.5h9.5v8H5.5zM17 18.5h9.5v8H17zM11.2 8.5h9.6v8h-9.6z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M16 2.5v3M14.5 4h3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+        <span>For builders &middot; Step-by-step guides</span>
+      </p>
+      <h1 class="headline headline--beats">
+        <span class="beat">Build a lesson on your computer.</span>
+        <span class="beat beat--turn">One calm beat at a time.</span>
+      </h1>
+      <p class="lede">
+        Want the easiest way? Turn a chapter PDF into interactive lessons <strong>right in your web browser — nothing to install</strong>. Prefer a $0 free-tier setup on your own computer? Follow the local guide below.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px">
+        <a class="btn btn--leaf" href="./gemini-tasks.html">Start Browser Guide (Nothing to Install) &rarr;</a>
+        <a class="btn" href="./showcase.html">Watch the $0 Class 10 Showcase &rarr;</a>
+        <a class="btn btn--ghost" href="/blog/03-zero-dollar-prologue/">Read the 7-Part Build Diary &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-no" aria-hidden="true">01</span>
+        <h2>Option A: Right in your browser (nothing to install)</h2>
+      </header>
+
+      <article class="track-card door--learn" style="margin-bottom:clamp(28px, 4vw, 44px)">
+        <div class="track-top">
+          <span class="track-part">Best for parents &amp; teachers &middot; Gemini Tasks</span>
+          <span class="badge badge--gui">Any Laptop or Chromebook &middot; 0 installs</span>
+        </div>
+        <h3>Build, preview &amp; share a chapter from your browser</h3>
+        <p class="track-desc">
+          Have a paid Google AI plan with <strong>Gemini Tasks &amp; remote computer</strong>? Unlike regular Gemini chat, Gemini Tasks can build real files and interactive lessons in the background — right inside Chrome, with nothing installed on your laptop. <em>(Note: standard free Gmail Gemini usually doesn't include the remote computer setting; use Option B below for $0!)</em>
+        </p>
+        <ul class="track-list">
+          <li><svg class="track-tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg><span>Flip one quick setting in Gemini, upload a chapter PDF, and pick your favorite teaching style</span></li>
+          <li><svg class="track-tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg><span>Play every lesson live inside Gemini, click <strong>+ Note</strong> on anything you want changed, and send notes back in one click</span></li>
+          <li><svg class="track-tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg><span>Step-by-step plain-English guide to free web hosting — drag your finished <code>.zip</code> online in 10 seconds to get a shareable link</span></li>
+          <li><svg class="track-tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg><span>See a real chapter built this way: <a href="https://coauthor-cbse10-polynomials.netlify.app/" target="_blank" rel="noopener"><strong>Class 10 Maths — Polynomials</strong></a> (4 lessons, 28 interactive simulations &middot; <a href="/blog/10-zero-install-gemini-tasks/">read the story</a>)</span></li>
+        </ul>
+        <div class="track-foot" style="grid-template-columns:1fr auto;align-items:center">
+          <div class="track-prog-row"><span>11 quick steps &middot; Plain English &middot; Phone &amp; laptop friendly</span></div>
+          <a class="btn btn--leaf" href="./gemini-tasks.html">Open Browser Guide &rarr;</a>
+        </div>
+      </article>
+
+      <header class="sec-head">
+        <span class="sec-no" aria-hidden="true">02</span>
+        <h2>Option B: On your own computer ($0 free tier)</h2>
+      </header>
+
+      <div class="tracks">
+        <article class="track-card door--partners">
+          <div class="track-top">
+            <span class="track-part">Part 1 &middot; Windows Only</span>
+            <span class="badge badge--win">Windows 10 / 11 &middot; ~25 min</span>
+          </div>
+          <h3>One-time Windows setup</h3>
+          <p class="track-desc">
+            Install Ubuntu (WSL2) and Docker Desktop once so Windows runs CoAuthor's pre-packaged container smoothly — no manual Node, Python, or browser installs.
+          </p>
+          <ul class="track-list">
+            <li><svg class="track-tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg><span>Enable Ubuntu (WSL2) with one command + automatic post-reboot resume</span></li>
+            <li><svg class="track-tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg><span>Install Docker Desktop with WSL 2 integration turned on</span></li>
+            <li><svg class="track-tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg><span>Verify Docker from Ubuntu with a live terminal check</span></li>
+          </ul>
+          <div class="track-foot">
+            <div>
+              <div class="track-prog-row"><span>Progress</span><span id="pWinLabel">Not started</span></div>
+              <div class="track-bar" style="margin-top:6px"><div class="track-bar-fill" id="pWinBar"></div></div>
+            </div>
+            <a class="btn" id="pWinBtn" href="./windows-setup.html">Start Windows Setup &rarr;</a>
+          </div>
+        </article>
+
+        <article class="track-card door--teach">
+          <div class="track-top">
+            <span class="track-part">Part 2 &middot; All Operating Systems</span>
+            <span class="badge badge--ctr">Windows (WSL) &middot; Linux &middot; macOS</span>
+          </div>
+          <h3>Author &amp; preview a course</h3>
+          <p class="track-desc">
+            Already have Docker running on Windows, Ubuntu, or Mac? Launch the CoAuthor workshop box, run Stage 1a with OpenCode, and review your lesson live in the browser.
+          </p>
+          <ul class="track-list">
+            <li><svg class="track-tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg><span>Pull <code>coauthor-container:v1</code> with one command (<code>v1/install</code>)</span></li>
+            <li><svg class="track-tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg><span>Drop a PDF, scan Stage 1a, steer Stage 1b, and build/verify lessons</span></li>
+            <li><svg class="track-tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg><span>Preview on <code>localhost:9050</code>, apply <code>/kit-revise</code> notes, and finish Stage 4</span></li>
+          </ul>
+          <div class="track-foot">
+            <div>
+              <div class="track-prog-row"><span>Progress</span><span id="pAuthLabel">Not started</span></div>
+              <div class="track-bar" style="margin-top:6px"><div class="track-bar-fill" id="pAuthBar"></div></div>
+            </div>
+            <a class="btn btn--leaf" id="pAuthBtn" href="./author-course.html">Start Authoring Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="track-card door--contribute">
+          <div class="track-top">
+            <span class="track-part">Part 3 &middot; All Operating Systems</span>
+            <span class="badge badge--gui">GitHub Pages &middot; ~15 min</span>
+          </div>
+          <h3>Publish on GitHub</h3>
+          <p class="track-desc">
+            Export a spotless learner-facing bundle (zero source PDFs), push safely from inside the container, turn on GitHub Pages, and play your chapter live in CoAuthor.
+          </p>
+          <ul class="track-list">
+            <li><svg class="track-tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg><span>Configure private GitHub noreply email and <code>gh auth login</code></span></li>
+            <li><svg class="track-tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg><span>Approve and export clean static files with <code>--run-export</code> + <code>.nojekyll</code></span></li>
+            <li><svg class="track-tick" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5l4 4L16 6"/></svg><span>Enable Pages on <code>main</code> and load <code>manifest.json</code> live in CoAuthor</span></li>
+          </ul>
+          <div class="track-foot">
+            <div>
+              <div class="track-prog-row"><span>Progress</span><span id="pPubLabel">Not started</span></div>
+              <div class="track-bar" style="margin-top:6px"><div class="track-bar-fill" id="pPubBar"></div></div>
+            </div>
+            <a class="btn" id="pPubBtn" href="./github-publish.html">Start Publish Guide &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--tinted">
+    <div class="wrap">
+      <header class="sec-head">
+        <span class="sec-no" aria-hidden="true">03</span>
+        <h2>Built for calm, zero-guesswork following</h2>
+      </header>
+      <ul class="today">
+        <li>
+          <svg class="i-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p><strong>One fixed stage:</strong> screenshots, live interactive terminal recordings, and browser preview clips play seamlessly without page jumps.</p>
+        </li>
+        <li>
+          <svg class="i-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p><strong>Why &amp; details on demand:</strong> main steps stay brief; click <em>Why &amp; details</em> on any beat for WSL areas, CR/LF line endings, and Explorer tips.</p>
+        </li>
+        <li>
+          <svg class="i-tick" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <p><strong>Built-in AI help:</strong> click <em>Having trouble?</em> at any step to copy a context-rich troubleshooting prompt for ChatGPT, Claude, or Gemini.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div>
+      <a class="logo" href="/" aria-label="CoAuthor home">
+        <svg class="logo-mark" viewBox="0 0 96 96" aria-hidden="true" focusable="false"><clipPath id="q3t"><rect width="96" height="96" rx="24"/></clipPath><g clip-path="url(#q3t)"><rect width="96" height="96" class="q-f-tile"/><circle cx="48" cy="40" r="34" class="q-f-ring"/><g transform="translate(-2 10) scale(.42)"><path d="M120 18C172 18 198 64 196 124 194 188 162 252 120 256 78 252 46 188 44 124 42 64 68 18 120 18Z" fill="#4348bd"/><ellipse cx="120" cy="186" rx="48" ry="60" class="q-f-belly"/><path d="M64 168Q120 200 176 168L184 192Q120 222 56 192Z" class="q-f-scarf"/><ellipse cx="100" cy="104" rx="18" ry="20" class="q-f-belly"/><circle cx="102" cy="108" r="8" class="q-f-iris"/><ellipse cx="140" cy="104" rx="18" ry="20" class="q-f-belly"/><circle cx="138" cy="108" r="8" class="q-f-iris"/><path d="M101 130Q120 148 139 130 134 154 120 154 106 154 101 130Z" class="q-f-beak"/></g></g></svg>
+        <span class="logo-word">Co<b>Author</b></span>
+      </a>
+      <p class="foot-credit">Open source authoring kit. Built with Claude Code, OpenCode and Antigravity.</p>
+    </div>
+    <details class="foot-group" open><summary class="foot-head">Explore CoAuthor</summary>
+      <ul class="foot-links">
+      <li><a href="/learn/">Learn</a></li>
+      <li><a href="/parents/">Parents</a></li>
+      <li><a href="/teach/">Teach</a></li>
+      <li><a href="/contribute/">Contribute</a></li>
+      <li><a href="/blog/">Blog</a></li>
+    </ul>
+    </details>
+    <details class="foot-group" open><summary class="foot-head">Guides &amp; Community</summary>
+      <ul class="foot-links">
+      <li><a href="./gemini-tasks.html">Browser Guide (Zero Install)</a></li>
+      <li><a href="./windows-setup.html">Part 1: Windows Setup</a></li>
+      <li><a href="./author-course.html">Part 2: Author a Course</a></li>
+      <li><a href="./github-publish.html">Part 3: Publish on GitHub</a></li>
+      <li><a href="./showcase.html">Volunteer Showcase</a></li>
+      <li><a href="https://github.com/coauthor-ed" rel="noopener">GitHub</a></li>
+      <li><a href="https://github.com/coauthor-ed/coauthor/discussions" rel="noopener">Discussions</a></li>
+      <li><a href="https://forms.gle/VUb3457AeTm86Uu78" rel="noopener">Contact us</a></li>
+    </ul>
+    </details>
+  </div>
+</footer>
+<script>(()=>{const m=matchMedia("(max-width:719px)"),s=()=>document.querySelectorAll(".foot-group").forEach(d=>{d.open=!m.matches});s();m.addEventListener("change",s);})();</script>
+
+<script>
+(() => {
+  const themeBtn = document.getElementById("themeBtn");
+  const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+  let theme = localStorage.getItem("coauthor-guide-theme") || (sysDark ? "dark" : "light");
+  function applyTheme(t) {
+    document.documentElement.dataset.theme = t;
+    themeBtn.textContent = t === "dark" ? "Light" : "Dark";
+  }
+  applyTheme(theme);
+  themeBtn.onclick = () => {
+    theme = theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("coauthor-guide-theme", theme); } catch {}
+    applyTheme(theme);
+  };
+
+  function readTrack(key, fallbackTotal, barId, lblId, btnId, startText, resumeText) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(key) || "null");
+      if (!raw || !raw.visited) return;
+      const total = raw.total || fallbackTotal;
+      const count = Object.values(raw.visited).filter(Boolean).length;
+      if (count <= 1 && raw.index === 0) return;
+      const pct = Math.min(100, Math.round((count / total) * 100));
+      document.getElementById(barId).style.width = pct + "%";
+      document.getElementById(lblId).textContent = pct === 100 ? "Completed" : `${count} / ${total} beats (${pct}%)`;
+      document.getElementById(btnId).textContent = pct === 100 ? "Review " + startText : resumeText;
+    } catch {}
+  }
+  readTrack("coauthor-track-windows-v1", 11, "pWinBar", "pWinLabel", "pWinBtn", "Windows Setup \u2192", "Resume Windows Setup \u2192");
+  readTrack("coauthor-track-author-v2", 9, "pAuthBar", "pAuthLabel", "pAuthBtn", "Authoring Guide \u2192", "Resume Authoring Guide \u2192");
+  readTrack("coauthor-track-publish-v1", 9, "pPubBar", "pPubLabel", "pPubBtn", "Publish Guide \u2192", "Resume Publish Guide \u2192");
+
+  if (new URLSearchParams(location.search).get("edit") === "1") {
+    document.querySelectorAll("a[href$='.html']").forEach(a => { a.href += "?edit=1"; });
+  }
+})();
+</script>
+</body>
+</html>
