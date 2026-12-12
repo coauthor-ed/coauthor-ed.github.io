@@ -103,5 +103,10 @@
   "title": "Under the hood: running a multi-file ES-module app live inside Gemini Canvas",
   "description": "How I got Gemini's Canvas side panel to preview a multi-file web app privately using an iframe, postMessage, native DecompressionStream unzipping, and a Service Worker cache.",
   "image": "OG_IMAGE_BLOG_11"
+ },
+ "blog-12": {
+  "title": "Beyond textbooks: building an illustrated science adventure game in Gemini Tasks",
+  "description": "How I built The Snail Express — a 4-chapter Monkey Island and Mario-style science game — purely by chatting with Gemini Tasks, without writing game code or drawing sprites.",
+  "image": "OG_IMAGE_BLOG_12"
  }
 }

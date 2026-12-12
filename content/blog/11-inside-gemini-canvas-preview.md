@@ -124,6 +124,6 @@ The bigger part is the spirit of not creating a dependency. The moment an author
 
 If you are building any static web app and want cloud AI agents to give people a real interactive preview without spinning up a backend, **`postMessage` + `DecompressionStream` + Service Worker Cache** turned out to be a surprisingly sturdy little pattern. All of it is open source in the CoAuthor repo if you want to borrow it.
 
-<!-- pager: /blog/10-zero-install-gemini-tasks/ | Previous: Building a Maths chapter without installing anything || /blog/03-zero-dollar-prologue/ | Back to the $0 build diary -->
+<!-- pager: /blog/10-zero-install-gemini-tasks/ | Previous: Building a Maths chapter without installing anything || /blog/12-building-a-game-lesson-in-gemini-tasks/ | Next: Building an illustrated science adventure game in Gemini Tasks -->
 
 [Open the Browser Guide](/contribute/guide/gemini-tasks.html) [Play Class 10 Polynomials live](https://coauthor-cbse10-polynomials.netlify.app/) [CoAuthor on GitHub](GITHUB_ORG_URL)

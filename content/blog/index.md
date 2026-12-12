@@ -11,6 +11,7 @@ True stories from building CoAuthor: why we made what we made, what worked, and 
 
 <!-- list: posts, newest first, draft: true posts hidden from the built site -->
 
+- [Beyond textbooks: building an illustrated science adventure game in Gemini Tasks](/blog/12-building-a-game-lesson-in-gemini-tasks/) - tags: contribute, teach
 - [Under the hood: running a multi-file ES-module app live inside Gemini Canvas](/blog/11-inside-gemini-canvas-preview/) - tags: contribute, tinker
 - [Trying to build a full Maths chapter without installing anything on my laptop](/blog/10-zero-install-gemini-tasks/) - tags: contribute, teach
 - [Epilogue: What my final paid check caught](/blog/09-zero-dollar-epilogue/) - tags: contribute, teach
