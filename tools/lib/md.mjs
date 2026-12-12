@@ -125,7 +125,7 @@ export function inline(src, ctx = {}) {
   const fmt = (t) => t
     .replace(/\*\*([^*]+(?:\*(?!\*)[^*]+)*)\*\*/g, '<strong>$1</strong>')
     .replace(/(^|[^*\w])\*([^*\s][^*]*)\*(?!\w)/g, '$1<em>$2</em>');
-  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, href) => keep(link(href, fmt(text))));
+  s = s.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (_, text, href) => keep(link(href.replace(/&amp;/g, '&'), fmt(text))));
   s = fmt(s);
   // eslint-disable-next-line no-control-regex
   let prev;

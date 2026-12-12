@@ -310,6 +310,15 @@ strong { font-weight: 800; }
 .hero .actions { margin-top: 1.7rem; }
 .hero-rest { margin-top: 1.2rem; }
 
+.hero--post .lede { max-width: 43rem; font-size: clamp(1.12rem, 1.04rem + 0.35vw, 1.26rem); line-height: 1.5; }
+.hero--post .hero-rest { max-width: 43rem; margin-top: 1.45rem; }
+.hero--post .hero-rest > * + * { margin-top: 1.05em; }
+.hero--post .hero-rest > p { color: var(--ink-2); }
+.hero--post .hero-rest strong { color: var(--ink); }
+.hero--post .hero-rest code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.88em; padding: 0.12em 0.38em; border-radius: 6px; background: var(--paper-deep); border: 1px solid var(--rule); color: var(--ink); overflow-wrap: anywhere; word-break: break-word; }
+.hero--post .hero-rest .byline { padding: 14px 18px; border-radius: 12px; border: 1px solid var(--rule); border-left: 4px solid var(--door-line, var(--brand)); background: var(--paper-deep); color: var(--ink-2); font-family: inherit; font-size: 0.96rem; line-height: 1.55; font-weight: 400; }
+.hero--post .hero-rest .byline em { font-style: italic; }
+
 .trust { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 1.7rem; list-style: none; color: var(--ink-2); font-family: var(--round); font-weight: 500; font-size: 1.0625rem; }
 .trust li { display: inline-flex; align-items: center; gap: 0.4rem; }
 .trust .i { color: var(--leaf); }

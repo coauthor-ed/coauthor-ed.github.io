@@ -18,11 +18,12 @@ The best lessons on CoAuthor were made by a parent for one child, then shared. Y
 - **How we make lessons:** [A good prompt is not enough](/how-its-made/), the workshop of checks around the AI.
 - **Build for CoAuthor guide:** turn a chapter PDF into interactive lessons right in your web browser (nothing to install) via our [Parent & Teacher Browser Guide](/contribute/guide/gemini-tasks.html), or run locally for $0 with our [3-Part Local Authoring Guide](/contribute/guide/).
 
-## See real chapters built by parents
+## See what parents have already built
 
-We documented two complete Class 10 chapters end-to-end — one built **right in a web browser with zero installs**, and one built **locally for $0 on free-tier AI**:
+You do not need to know coding, game development, or graphic design to build lessons kids actually want to play. We documented three complete builds end-to-end — from a **playable illustrated adventure game** built purely by chatting in a browser, to two full **Class 10 textbook chapters**:
 
-- **Zero-install browser build (Gemini Tasks):** [Class 10 Maths — Chapter 2: Polynomials](https://coauthor-cbse10-polynomials.netlify.app/) (4 lessons, 28 interactive simulations · [try a few slides](https://coauthor-ed.github.io/coauthor/#/taste?src=https%3A%2F%2Fcoauthor-cbse10-polynomials.netlify.app%2Fmanifest.json&module=ch02-polynomials) · [read how we built it](/blog/10-zero-install-gemini-tasks/) · [follow the Browser Guide](/contribute/guide/gemini-tasks.html)).
+- **Playable adventure game — no coding or art skills (Gemini Tasks):** [The Snail Express: Inside a Glowing Wire](https://coauthor-ed.github.io/curiosity-arcade/snail-express/) — a 4-chapter Monkey Island and Mario-style physics adventure with voice-acted comedy and hand-inked art, built purely through browser chat ([read how we built it](/blog/12-building-a-game-lesson-in-gemini-tasks/) · [see the real Gemini chat](https://share.gemini.google/fXrQmI4m6C1a) · [GitHub repo](https://github.com/coauthor-ed/curiosity-arcade)).
+- **Zero-install textbook build (Gemini Tasks):** [Class 10 Maths — Chapter 2: Polynomials](https://coauthor-cbse10-polynomials.netlify.app/) (4 lessons, 28 interactive simulations · [try a few slides](https://coauthor-ed.github.io/coauthor/#/taste?src=https%3A%2F%2Fcoauthor-cbse10-polynomials.netlify.app%2Fmanifest.json&module=ch02-polynomials) · [read how we built it](/blog/10-zero-install-gemini-tasks/) · [follow the Browser Guide](/contribute/guide/gemini-tasks.html)).
 - **$0 local build (Docker + free AI):** [Class 10 Science — Chemical Reactions and Equations](https://coauthordeveloper.github.io/cbse10-chemical-reactions/) (5 lessons, 40 practice questions · [try a few slides](https://coauthor-ed.github.io/coauthor/#/taste?src=https%3A%2F%2Fcoauthordeveloper.github.io%2Fcbse10-chemical-reactions%2Fmanifest.json&module=chemical-reactions) · [read the 7-part build diary](/blog/03-zero-dollar-prologue/) · [watch the real recordings](/contribute/guide/showcase.html) · [GitHub repo](https://github.com/coauthordeveloper/cbse10-chemical-reactions)).
 
 ## Ways to help
